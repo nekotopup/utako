@@ -6,12 +6,14 @@ The liquid glass theme takes inspiration from [the Yuuna website](https://yuuna-
 
 ## Build an APK on GitHub
 
-1. Push this entire project to a GitHub repository, including `gradle/wrapper/gradle-wrapper.jar`.
-2. Open **Actions → Build Android APK → Run workflow**. The workflow also runs on pushes and pull requests.
+1. Push this entire project directory to a GitHub repository, including the hidden `.github/workflows/android.yml` file and `gradle/wrapper/gradle-wrapper.jar`.
+2. Put the workflow on the repository's default branch, then open **Actions → Build Android APK → Run workflow**. Leave **signed_release** unchecked for the first build. The workflow also runs on pushes and pull requests.
 3. Once it succeeds, download **Yuuna-Music-debug-…** from the run’s **Artifacts**.
 4. Extract the ZIP and install `app-debug.apk` on your Android phone.
 
 No API credentials or signing secrets are required for the debug APK. The workflow runs core unit tests and Android lint before building. It uses Java 17, Gradle 8.11.1, Android Gradle Plugin 8.9.2, Kotlin 2.1.20, and Android SDK 35.
+
+If a run fails, open its failed step to see the error and download **Android-check-reports-…** when available. If **Run workflow** is missing, check that `.github/workflows/android.yml` is on the default branch and that GitHub Actions is enabled for the repository.
 
 ## Features
 

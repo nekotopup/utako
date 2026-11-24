@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Original icon follows the wallpaper's primary container, like the About screen logo. -->
-    <color name="ic_launcher_background">@color/widget_primary_container</color>
-    <color name="ic_launcher_glyph">@color/widget_on_primary_container</color>
+    <!-- UtaKo keeps one branded icon instead of following the wallpaper palette. -->
+    <color name="ic_launcher_background">#FF2B1A0F</color>
+    <color name="ic_launcher_glyph">#FFFFFFFF</color>
+    <color name="ic_launcher_wave">#FFC87F3B</color>
 </resources>

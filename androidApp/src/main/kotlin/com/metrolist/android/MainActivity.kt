@@ -138,7 +138,7 @@ class MainActivity : ComponentActivity() {
         val startedAt = SystemClock.elapsedRealtime()
         startupPresentation = StartupPresentation(startedAt)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            Trace.beginAsyncSection("Metrolist.startup.firstFrame", hashCode())
+            Trace.beginAsyncSection("UtaKo.startup.firstFrame", hashCode())
             startupTraceOpen = true
         }
         var splashReleased = false
@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
                     splashReleased = true
                     endStartupTrace()
                     Log.i(
-                        "MetrolistStartup",
+                        "UtaKoStartup",
                         "splash released elapsedMs=${now - startedAt} home=${startupPresentation.homeRequired} " +
                             "cacheReady=${startupPresentation.homeCacheReady} avatarReady=${startupPresentation.avatarReady} " +
                             "recovery=${recovery.isRecovering} restore=${app.restoringBackup}",
@@ -351,7 +351,7 @@ class MainActivity : ComponentActivity() {
 
     private fun endStartupTrace() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && startupTraceOpen) {
-            Trace.endAsyncSection("Metrolist.startup.firstFrame", hashCode())
+            Trace.endAsyncSection("UtaKo.startup.firstFrame", hashCode())
             startupTraceOpen = false
         }
     }

@@ -96,3 +96,6 @@ HANDOFF.md
 .opencode
 .mcp.json
 /*.flatpak
+
+# Local Android SDK provisioning on Termux
+/sdk/

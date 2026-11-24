@@ -23,8 +23,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
       - name: Build debug APK
         run: ./gradlew :androidApp:assembleDebug --no-daemon --max-workers=2
       - name: Upload APK

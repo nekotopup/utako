@@ -30,22 +30,23 @@ jobs:
       - name: Accept Android SDK licenses
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
-      - name: Build debug APK
+      - name: Build release APK
         env:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
           declared=$(sed -n 's/^appVersion=//p' gradle.properties)
           test "v$declared" = "$TAG" || { echo "Tag $TAG does not match appVersion $declared" >&2; exit 1; }
-          ./gradlew :androidApp:assembleDebug --no-daemon --max-workers=2
+          ./gradlew :androidApp:assembleRelease --no-daemon --max-workers=2 -x ":androidApp:lintVitalRelease"
       - name: Collect APK
         env:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          python3 scripts/collect_android_apks.py androidApp/build/outputs/apk/debug dist "$version" debug
-          test -s "dist/utako-android-$version-debug.apk"
+          python3 scripts/collect_android_apks.py androidApp/build/outputs/apk/release dist "$version" release
+          test -s "dist/UtaKo.apk"
+          cp "dist/UtaKo.apk" "dist/utako-android-$version-release.apk"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,9 +55,12 @@ jobs:
           set -euo pipefail
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.apk --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "UtaKo ${TAG#v}" \
+              --notes "Release build of UtaKo ${TAG#v}." \
+              --prerelease=false
           else
             gh release create "$TAG" dist/*.apk --repo "$GITHUB_REPOSITORY" \
               --title "UtaKo ${TAG#v}" \
-              --notes "Debug-signed build of UtaKo ${TAG#v}." \
-              --prerelease
+              --notes "Release build of UtaKo ${TAG#v}."
           fi

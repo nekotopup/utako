@@ -30,14 +30,28 @@ jobs:
       - name: Accept Android SDK licenses
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_BASE64" || { echo "KEYSTORE secret is missing" >&2; exit 1; }
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
       - name: Build release APK
         env:
           TAG: ${{ inputs.tag }}
+          KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
           declared=$(sed -n 's/^appVersion=//p' gradle.properties)
           test "v$declared" = "$TAG" || { echo "Tag $TAG does not match appVersion $declared" >&2; exit 1; }
-          ./gradlew :androidApp:assembleRelease --no-daemon --max-workers=2 -x ":androidApp:lintVitalRelease"
+          ./gradlew :androidApp:assembleRelease --no-daemon --max-workers=2 \
+            -x ":androidApp:lintVitalRelease" --no-configuration-cache
       - name: Collect APK
         env:
           TAG: ${{ inputs.tag }}
@@ -47,6 +61,12 @@ jobs:
           python3 scripts/collect_android_apks.py androidApp/build/outputs/apk/release dist "$version" release
           test -s "dist/UtaKo.apk"
           cp "dist/UtaKo.apk" "dist/utako-android-$version-release.apk"
+      - name: Verify APK signature
+        run: |
+          set -euo pipefail
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          test -x "$apksigner" || { echo "apksigner was not found" >&2; exit 1; }
+          "$apksigner" verify --print-certs dist/UtaKo.apk
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

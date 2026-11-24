@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Metrolist
+Name=UtaKo
 Comment=YouTube Music desktop client
 Exec=/usr/bin/metrolist %u
 Icon=metrolist
 Terminal=false
-StartupWMClass=Metrolist
+StartupWMClass=UtaKo
 Categories=AudioVideo;Player;
 MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;

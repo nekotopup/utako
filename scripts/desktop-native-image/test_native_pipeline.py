@@ -347,7 +347,7 @@ class PipelineTest(unittest.TestCase):
                 info = plistlib.loads(archive.read('Metrolist.app/Contents/Info.plist'))
                 self.assertTrue(info['NSHighResolutionCapable'])
                 self.assertEqual(info['LSMinimumSystemVersion'], '14.0')
-                self.assertEqual(info['CFBundleURLTypes'][0]['CFBundleURLSchemes'], ['metrolist', 'metrolist-auth'])
+                self.assertEqual(info['CFBundleURLTypes'][0]['CFBundleURLSchemes'], ['metrolist', 'utako-auth'])
                 self.assertEqual(info['NSBonjourServices'], ['_fcast._tcp', '_googlecast._tcp'])
                 self.assertEqual(archive.read('Metrolist.app/Contents/Resources/config.txt'), b'resource')
                 self.assertEqual(archive.read('Metrolist.app/Contents/Resources/fontconfig.properties'),

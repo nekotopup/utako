@@ -141,7 +141,7 @@ def package(image, target, destination, version, graal=None):
         (app / 'bin/Metrolist').chmod(0o755)
         shutil.copy2(ROOT / 'scripts/linux-appimage-apprun.sh', app / 'AppRun')
         (app / 'AppRun').chmod(0o755)
-        (app / 'Metrolist.desktop').write_text('[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\nIcon=Metrolist\nStartupWMClass=Metrolist\nComment=Metrolist music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n')
+        (app / 'Metrolist.desktop').write_text('[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\nIcon=Metrolist\nStartupWMClass=Metrolist\nComment=Metrolist music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/metrolist;x-scheme-handler/utako-auth;\n')
         shutil.copy2(ROOT / 'desktopApp/src/desktopMain/resources/logo.png', app / 'Metrolist.png')
         (app / 'resources').symlink_to('lib/native/resources', target_is_directory=True)
         output = destination / (name + '.AppImage')
@@ -187,7 +187,7 @@ def package(image, target, destination, version, graal=None):
                 'CFBundleIconFile': 'logo.icns',
                 'NSHighResolutionCapable': True,
                 'LSMinimumSystemVersion': macos_minimum_version(binaries),
-                'CFBundleURLTypes': [{'CFBundleURLName': 'Metrolist URL', 'CFBundleURLSchemes': ['metrolist', 'metrolist-auth']}],
+                'CFBundleURLTypes': [{'CFBundleURLName': 'Metrolist URL', 'CFBundleURLSchemes': ['metrolist', 'utako-auth']}],
                 'NSLocalNetworkUsageDescription': 'Metrolist uses the local network to find and control casting devices.',
                 'NSBonjourServices': ['_fcast._tcp', '_googlecast._tcp'],
             }, stream)

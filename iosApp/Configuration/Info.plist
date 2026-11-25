@@ -27,7 +27,7 @@
             <string>Editor</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>metrolist-auth</string>
+                <string>utako-auth</string>
                 <string>metrolist</string>
             </array>
         </dict>

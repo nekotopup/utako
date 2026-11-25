@@ -21,7 +21,7 @@ object DiscordDefaults {
 
     const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
     const val DISCORD_OAUTH_TOKEN = "https://discord.com/api/v10/oauth2/token"
-    const val DISCORD_REDIRECT_URI = "metrolist-auth://discord/callback"
+    const val DISCORD_REDIRECT_URI = "utako-auth://discord/callback"
 
     const val DISCORD_SCOPES = "openid sdk.social_layer_presence"
 }

@@ -58,7 +58,7 @@ JDK 25's [FontConfiguration.java](https://github.com/openjdk/jdk/blob/jdk-25%2B3
 
 A headless Linux GraalVM 25.0.4 JVM reproduction used JDK 25's macOS `CFontConfiguration` and font properties. With a French locale, the binary override failed at line 447 while the properties override initialized successfully. This checks the reader mismatch without testing macOS native execution.
 
-All files under `Contents/MacOS` must be ARM64 Mach-O code. Packaging adds `@executable_path/.` to the launcher's rpaths for the JDK's `@rpath` install names before signing. It signs nested libraries and sidecars first, then the executable and bundle, and runs `codesign --verify --deep --strict`. The plist retains the JVM app's local-network declarations and both `metrolist` and `metrolist-auth` URL schemes and enables high-resolution rendering.
+All files under `Contents/MacOS` must be ARM64 Mach-O code. Packaging adds `@executable_path/.` to the launcher's rpaths for the JDK's `@rpath` install names before signing. It signs nested libraries and sidecars first, then the executable and bundle, and runs `codesign --verify --deep --strict`. The plist retains the JVM app's local-network declarations and both `metrolist` and `utako-auth` URL schemes and enables high-resolution rendering.
 
 ### CI, metadata and caches
 

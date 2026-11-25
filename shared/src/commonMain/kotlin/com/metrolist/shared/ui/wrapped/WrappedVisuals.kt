@@ -498,7 +498,7 @@ internal fun Modifier.wrappedEntrance(
  * name is changed because some Android ROMs swap any font named Google Sans for their system font.
  */
 @Composable
-private fun flexFont(
+internal fun flexFont(
     weight: Int,
     width: Float = 100f,
     round: Float = 0f,

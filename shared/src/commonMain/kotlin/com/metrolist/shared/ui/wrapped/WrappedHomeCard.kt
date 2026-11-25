@@ -2,23 +2,18 @@
 
 package com.metrolist.shared.ui.wrapped
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
@@ -26,24 +21,28 @@ import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.wrapped_home_body
 import com.metrolist.shared.generated.resources.wrapped_home_card_dismissed
+import com.metrolist.shared.generated.resources.wrapped_home_eyebrow
+import com.metrolist.shared.generated.resources.wrapped_home_headline
 import com.metrolist.shared.generated.resources.wrapped_home_title
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.utils.toPolygonShape
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.TimeZone
@@ -93,17 +92,9 @@ private fun WrappedHomeCardContent(
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
-    val dark = c.surface.luminance() < 0.5f
-    val container = if (dark) c.primaryContainer else c.primaryFixed
-    val content = if (dark) c.onPrimaryContainer else c.onPrimaryFixed
-    val badge = if (dark) c.tertiary else c.tertiaryFixedDim
-    val onBadge = if (dark) c.onTertiary else c.onTertiaryFixed
-    val turn: State<Float>? =
-        if (wrappedMotionEnabled()) {
-            rememberInfiniteTransition().animateFloat(0f, 360f, infiniteRepeatable(tween(24_000, easing = LinearEasing)))
-        } else {
-            null
-        }
+    val container = if (c.surface.luminance() < 0.5f) c.primaryContainer else c.primaryFixed
+    val content = if (c.surface.luminance() < 0.5f) c.onPrimaryContainer else c.onPrimaryFixed
+    val glass = c.tertiary.copy(alpha = 0.55f)
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -111,30 +102,62 @@ private fun WrappedHomeCardContent(
         color = container,
         contentColor = content,
     ) {
-        Row(
-            Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .graphicsLayer { rotationZ = turn?.value ?: 0f }
-                        .background(badge, MaterialShapes.SoftBurst.toPolygonShape()),
-                )
-                Text(year.takeLast(2), color = onBadge, style = wrappedLabelStyle())
-            }
-            Column(Modifier.weight(1f)) {
+        Box(Modifier.heightIn(min = 176.dp)) {
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 8.dp, end = 18.dp)
+                    .size(104.dp)
+                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+            )
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 44.dp, end = 96.dp)
+                    .size(46.dp)
+                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+            )
+            Box(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 96.dp, bottom = 6.dp)
+                    .size(70.dp)
+                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+            )
+            Column(Modifier.padding(24.dp).fillMaxWidth()) {
                 Text(
                     stringResource(Res.string.wrapped_home_title, year),
                     style = wrappedTitleStyle(),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                Text(
+                    year,
+                    style =
+                        TextStyle(
+                            fontFamily = FontFamily(flexFont(900, width = 104f, round = 40f)),
+                            fontSize = 64.sp,
+                            lineHeight = 72.sp,
+                        ),
+                    color = glass,
+                )
+                Text(
+                    stringResource(Res.string.wrapped_home_headline),
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                )
                 Text(stringResource(Res.string.wrapped_home_body), style = MaterialTheme.typography.bodyMedium)
             }
-            Icon(MetrolistIcons.AutoMirrored.Filled.ArrowForward, null)
+            Surface(
+                onClick = onClick,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp).size(56.dp),
+                shape = CircleShape,
+                color = glass,
+                contentColor = content,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(MetrolistIcons.AutoMirrored.Filled.ArrowForward, null)
+                }
+            }
         }
     }
 }

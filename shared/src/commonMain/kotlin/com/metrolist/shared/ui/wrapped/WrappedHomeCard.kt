@@ -3,8 +3,8 @@
 package com.metrolist.shared.ui.wrapped
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.Res
@@ -40,7 +39,6 @@ import com.metrolist.shared.generated.resources.wrapped_home_body
 import com.metrolist.shared.generated.resources.wrapped_home_card_dismissed
 import com.metrolist.shared.generated.resources.wrapped_home_eyebrow
 import com.metrolist.shared.generated.resources.wrapped_home_headline
-import com.metrolist.shared.generated.resources.wrapped_home_title
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import kotlinx.datetime.LocalDate
@@ -92,9 +90,13 @@ private fun WrappedHomeCardContent(
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
-    val container = if (c.surface.luminance() < 0.5f) c.primaryContainer else c.primaryFixed
-    val content = if (c.surface.luminance() < 0.5f) c.onPrimaryContainer else c.onPrimaryFixed
-    val glass = c.tertiary.copy(alpha = 0.55f)
+    val dark = c.surface.luminance() < 0.5f
+    // The card keeps a dark glass palette in both themes, matching the Encore reference.
+    val container = if (dark) Color(0xFF17181C) else Color(0xFF23262B)
+    val content = if (dark) Color(0xFFF1F2F7) else Color(0xFFFFFFFF)
+    val muted = if (dark) Color(0xFFA4A9BC) else Color(0xFFC3C8D3)
+    val glass = Color(0xFFB9C4CC)
+    val onGlass = Color(0xFF17212B)
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -102,34 +104,34 @@ private fun WrappedHomeCardContent(
         color = container,
         contentColor = content,
     ) {
-        Box(Modifier.heightIn(min = 176.dp)) {
+        Box(Modifier.heightIn(min = 200.dp)) {
+            // Decorative rings echo the reference card's overlapping glass circles.
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 8.dp, end = 18.dp)
-                    .size(104.dp)
-                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+                    .padding(top = 12.dp, end = 20.dp)
+                    .size(116.dp)
+                    .border(1.dp, glass.copy(alpha = 0.28f), CircleShape),
             )
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 44.dp, end = 96.dp)
-                    .size(46.dp)
-                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+                    .padding(top = 54.dp, end = 108.dp)
+                    .size(72.dp)
+                    .background(Brush.radialGradient(listOf(glass.copy(alpha = 0.34f), Color.Transparent)), CircleShape),
             )
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 96.dp, bottom = 6.dp)
-                    .size(70.dp)
-                    .background(Brush.radialGradient(listOf(glass, Color.Transparent))),
+                    .padding(start = 110.dp, bottom = 8.dp)
+                    .size(84.dp)
+                    .border(1.dp, glass.copy(alpha = 0.22f), CircleShape),
             )
             Column(Modifier.padding(24.dp).fillMaxWidth()) {
                 Text(
-                    stringResource(Res.string.wrapped_home_title, year),
-                    style = wrappedTitleStyle(),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                    stringResource(Res.string.wrapped_home_eyebrow, year),
+                    style = wrappedLabelStyle(),
+                    color = glass,
                 )
                 Text(
                     year,
@@ -145,14 +147,18 @@ private fun WrappedHomeCardContent(
                     stringResource(Res.string.wrapped_home_headline),
                     style = MaterialTheme.typography.titleMediumEmphasized,
                 )
-                Text(stringResource(Res.string.wrapped_home_body), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(Res.string.wrapped_home_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = muted,
+                )
             }
             Surface(
                 onClick = onClick,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp).size(56.dp),
                 shape = CircleShape,
-                color = glass,
-                contentColor = content,
+                color = glass.copy(alpha = 0.82f),
+                contentColor = onGlass,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(MetrolistIcons.AutoMirrored.Filled.ArrowForward, null)

@@ -39,8 +39,10 @@ import com.metrolist.shared.generated.resources.wrapped_home_body
 import com.metrolist.shared.generated.resources.wrapped_home_card_dismissed
 import com.metrolist.shared.generated.resources.wrapped_home_eyebrow
 import com.metrolist.shared.generated.resources.wrapped_home_headline
+import com.metrolist.shared.generated.resources.wrapped_home_time_plays
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.glassActive
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -89,13 +91,19 @@ private fun WrappedHomeCardContent(
     onClick: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
-    val dark = c.surface.luminance() < 0.5f
-    // The card keeps a dark glass palette in both themes, matching the Encore reference.
-    val container = if (dark) Color(0xFF17181C) else Color(0xFF23262B)
-    val content = if (dark) Color(0xFFF1F2F7) else Color(0xFFFFFFFF)
-    val muted = if (dark) Color(0xFFA4A9BC) else Color(0xFFC3C8D3)
-    val glass = Color(0xFFB9C4CC)
-    val onGlass = Color(0xFF17212B)
+    var showTime by remember { mutableStateOf(false) }
+    val glass = glassActive()
+    // The card follows the active theme palette, tinting the container with primary/secondary.
+    val container =
+        if (glass) {
+            c.surfaceContainer.copy(alpha = 0.72f)
+        } else {
+            if (c.surface.luminance() < 0.5f) c.primaryContainer else c.primaryFixed
+        }
+    val content = if (c.surface.luminance() < 0.5f) c.onPrimaryContainer else c.onPrimaryFixed
+    val muted = c.onSurfaceVariant
+    val ring = c.secondary.copy(alpha = 0.45f)
+    val yearColor = c.primary
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -110,37 +118,37 @@ private fun WrappedHomeCardContent(
                     .align(Alignment.TopEnd)
                     .padding(top = 12.dp, end = 20.dp)
                     .size(116.dp)
-                    .border(1.dp, glass.copy(alpha = 0.28f), CircleShape),
+                    .border(1.dp, ring, CircleShape),
             )
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 54.dp, end = 108.dp)
                     .size(72.dp)
-                    .background(Brush.radialGradient(listOf(glass.copy(alpha = 0.34f), Color.Transparent)), CircleShape),
+                    .background(Brush.radialGradient(listOf(ring, Color.Transparent)), CircleShape),
             )
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 110.dp, bottom = 8.dp)
                     .size(84.dp)
-                    .border(1.dp, glass.copy(alpha = 0.22f), CircleShape),
+                    .border(1.dp, ring.copy(alpha = 0.4f), CircleShape),
             )
             Column(Modifier.padding(24.dp).fillMaxWidth()) {
                 Text(
                     stringResource(Res.string.wrapped_home_eyebrow, year),
                     style = wrappedLabelStyle(),
-                    color = glass,
+                    color = yearColor,
                 )
                 Text(
-                    year,
+                    if (showTime) stringResource(Res.string.wrapped_home_time_plays) else year,
                     style =
                         TextStyle(
                             fontFamily = FontFamily(flexFont(900, width = 104f, round = 40f)),
                             fontSize = 64.sp,
                             lineHeight = 72.sp,
                         ),
-                    color = glass,
+                    color = yearColor,
                 )
                 Text(
                     stringResource(Res.string.wrapped_home_headline),
@@ -153,11 +161,17 @@ private fun WrappedHomeCardContent(
                 )
             }
             Surface(
-                onClick = onClick,
+                onClick = {
+                    if (!showTime) {
+                        showTime = true
+                    } else {
+                        onClick()
+                    }
+                },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp).size(56.dp),
                 shape = CircleShape,
-                color = glass.copy(alpha = 0.82f),
-                contentColor = onGlass,
+                color = c.tertiary.copy(alpha = 0.82f),
+                contentColor = c.onTertiary,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(MetrolistIcons.AutoMirrored.Filled.ArrowForward, null)

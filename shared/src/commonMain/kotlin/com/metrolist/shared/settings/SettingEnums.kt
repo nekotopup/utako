@@ -14,6 +14,11 @@ enum class ThemeMode {
     PURE_BLACK,
 }
 
+enum class AppearanceStyle {
+    EDITORIAL,
+    LIQUID_GLASS,
+}
+
 enum class KeepScreenOnMode {
     NEVER,
     PLAYER,

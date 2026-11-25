@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
+import com.metrolist.shared.settings.AppearanceStyle
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.LibraryGridColumnsRange
@@ -462,13 +463,23 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.floatingTopBar,
                     ) { settings.floatingTopBar = it }
                 }
-                switch(
-                    id = "liquidGlass",
-                    title = stringResource(Res.string.appearance_liquid_glass),
-                    description = stringResource(Res.string.appearance_liquid_glass_description),
-                    checked = settings.liquidGlass,
+                val styleChoices =
+                    listOf(
+                        SettingsChoice(AppearanceStyle.EDITORIAL.name, stringResource(Res.string.appearance_style_editorial)),
+                        SettingsChoice(AppearanceStyle.LIQUID_GLASS.name, stringResource(Res.string.appearance_style_liquid_glass)),
+                    )
+                choice(
+                    id = "appearanceStyle",
+                    title = stringResource(Res.string.appearance_style),
+                    valueLabel = styleChoices.first { it.id == settings.appearanceStyle.name }.label,
+                    choices = styleChoices,
+                    selectedChoiceId = settings.appearanceStyle.name,
                     enabled = supportsNativeBlur(),
-                ) { settings.liquidGlass = it }
+                    description = stringResource(Res.string.appearance_style_summary),
+                ) { id ->
+                    settings.appearanceStyle = AppearanceStyle.valueOf(id)
+                    settings.liquidGlass = id == AppearanceStyle.LIQUID_GLASS.name
+                }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
                         id = "forceBottomNavBar",

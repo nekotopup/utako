@@ -577,7 +577,7 @@ private fun WrappedReport(
     WrappedStatusBarAppearance(palette.background.luminance() > 0.5f)
     val retiredMessage = stringResource(Res.string.wrapped_home_card_dismissed, range.start.year.toString())
     LaunchedEffect(pager.settledPage) {
-        // Reaching the last chapter finishes Wrapped, so its December Home card has done its job.
+        // Reaching the last chapter finishes Wrapped, so its Home card has done its job.
         val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
         if (pager.settledPage == chapters.lastIndex && wrappedHomeCardDue(today)) {
             Settings.shared.wrappedCardDismissedYear = today.year

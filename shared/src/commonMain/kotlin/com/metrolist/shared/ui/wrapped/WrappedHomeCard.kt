@@ -42,15 +42,14 @@ import com.metrolist.shared.generated.resources.wrapped_home_headline
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.Month
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Clock
 
-/** The Home card runs through December until it is swiped away or the recap is watched to its last chapter. */
+/** The Home card stays visible all year until it is swiped away or the recap is watched to its last chapter. */
 internal fun wrappedHomeCardDue(today: LocalDate): Boolean =
-    today.month == Month.DECEMBER && Settings.shared.wrappedCardDismissedYear != today.year
+    Settings.shared.wrappedCardDismissedYear != today.year
 
 /**
  * A December Home card announcing this year's Metrolist Wrapped. Tapping opens the recap; swiping it away

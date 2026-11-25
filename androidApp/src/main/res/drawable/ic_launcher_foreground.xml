@@ -4,12 +4,12 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M30,34 L30,54 A18,18 0 0,0 66,54 L66,34"
+        android:pathData="M36,37 L36,57 A18,18 0 0,0 72,57 L72,37"
         android:strokeColor="@color/ic_launcher_glyph"
         android:strokeWidth="9"
         android:strokeLineCap="round" />
     <path
-        android:pathData="M30,32 C36,22 42,22 48,32 C54,42 60,42 66,32"
+        android:pathData="M36,35 C42,25 48,25 54,35 C60,45 66,45 72,35"
         android:strokeColor="@color/ic_launcher_wave"
         android:strokeWidth="6"
         android:strokeLineCap="round" />

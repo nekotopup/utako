@@ -264,7 +264,7 @@ android {
         applicationId = "com.utako.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 156
+        versionCode = 157
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -295,6 +295,10 @@ android {
         releaseConfig.storePassword = storePassword
         releaseConfig.keyAlias = keyAliasName
         releaseConfig.keyPassword = keyPasswordVal
+        releaseConfig.enableV1Signing = false
+        releaseConfig.enableV2Signing = true
+        releaseConfig.enableV3Signing = true
+        releaseConfig.enableV4Signing = true
     }
 
     buildTypes {

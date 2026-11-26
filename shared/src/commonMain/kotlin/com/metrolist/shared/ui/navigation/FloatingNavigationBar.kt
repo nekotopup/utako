@@ -48,10 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.focusOutline
-import com.metrolist.shared.ui.theme.glassSurfaceColor
-import com.metrolist.shared.ui.utils.supportsNativeBlur
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
@@ -124,7 +121,7 @@ private fun <T> FloatingNavigationBar(
         Surface(
             modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
             shape = CircleShape,
-            color = if (Settings.shared.liquidGlass && supportsNativeBlur()) glassSurfaceColor() else MaterialTheme.colorScheme.surfaceContainer,
+            color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = FloatingBarShadow,
         ) {

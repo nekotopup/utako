@@ -367,8 +367,6 @@ import com.metrolist.shared.ui.screens.SupportPrompt
 import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.SettingsPageId
-import com.metrolist.shared.ui.theme.glassActive
-import com.metrolist.shared.ui.theme.glassAmbientBackground
 import com.metrolist.shared.ui.theme.resolveThemeSeedColor
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.LocalMouseScrollFactors
@@ -1060,7 +1058,6 @@ fun MetrolistApp(
                     .fillMaxSize()
                     .then(if (isAndroidTv) Modifier.onFocusChanged { tvAppHasFocus = it.hasFocus }.focusGroup() else Modifier)
                     .contextMenuAnchor(menuAnchor)
-                    .glassAmbientBackground()
                     .drawBehind {
                         val left = horizontalSystemBars.getLeft(this, layoutDirection).toFloat()
                         val right = horizontalSystemBars.getRight(this, layoutDirection).toFloat()
@@ -1449,7 +1446,6 @@ fun MetrolistApp(
                                 containerColor =
                                     when {
                                         pureBlack -> Color.Black
-                                        glassActive() -> Color.Transparent
                                         else -> MaterialTheme.colorScheme.surface
                                     },
                                 onSearchLongClick = { navigator.navigate(Screen.Recognition) },

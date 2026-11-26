@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.AppearanceStyle
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.LibraryGridColumnsRange
@@ -39,7 +38,6 @@ import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.utils.supportsNativeBlur
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -462,23 +460,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = stringResource(Res.string.appearance_floating_top_bar_description),
                         checked = settings.floatingTopBar,
                     ) { settings.floatingTopBar = it }
-                }
-                val styleChoices =
-                    listOf(
-                        SettingsChoice(AppearanceStyle.EDITORIAL.name, stringResource(Res.string.appearance_style_editorial)),
-                        SettingsChoice(AppearanceStyle.LIQUID_GLASS.name, stringResource(Res.string.appearance_style_liquid_glass)),
-                    )
-                choice(
-                    id = "appearanceStyle",
-                    title = stringResource(Res.string.appearance_style),
-                    valueLabel = styleChoices.first { it.id == settings.appearanceStyle.name }.label,
-                    choices = styleChoices,
-                    selectedChoiceId = settings.appearanceStyle.name,
-                    enabled = supportsNativeBlur(),
-                    description = stringResource(Res.string.appearance_style_summary),
-                ) { id ->
-                    settings.appearanceStyle = AppearanceStyle.valueOf(id)
-                    settings.liquidGlass = id == AppearanceStyle.LIQUID_GLASS.name
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(

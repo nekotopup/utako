@@ -42,7 +42,6 @@ import com.metrolist.shared.generated.resources.wrapped_home_headline
 import com.metrolist.shared.generated.resources.wrapped_home_time_plays
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
-import com.metrolist.shared.ui.theme.glassActive
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -92,14 +91,9 @@ private fun WrappedHomeCardContent(
 ) {
     val c = MaterialTheme.colorScheme
     var showTime by remember { mutableStateOf(false) }
-    val glass = glassActive()
     // The card follows the active theme palette, tinting the container with primary/secondary.
     val container =
-        if (glass) {
-            c.surfaceContainer.copy(alpha = 0.72f)
-        } else {
-            if (c.surface.luminance() < 0.5f) c.primaryContainer else c.primaryFixed
-        }
+        if (c.surface.luminance() < 0.5f) c.primaryContainer else c.primaryFixed
     val content = if (c.surface.luminance() < 0.5f) c.onPrimaryContainer else c.onPrimaryFixed
     val muted = c.onSurfaceVariant
     val ring = c.secondary.copy(alpha = 0.45f)

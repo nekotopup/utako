@@ -100,8 +100,6 @@ import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.getGradientColors
-import com.metrolist.shared.ui.theme.glassBorderColor
-import com.metrolist.shared.ui.theme.glassSurfaceColor
 import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
 import com.metrolist.shared.ui.utils.artworkBlur
 import com.metrolist.shared.ui.utils.supportsNativeBlur
@@ -182,8 +180,7 @@ fun MiniPlayer(
     val effectiveSeedColor = artworkSeedColor ?: baseSeedColor
     val gradientColors = remember(effectiveSeedColor) { getGradientColors(effectiveSeedColor) }
 
-    val glass = Settings.shared.liquidGlass && supportsNativeBlur() && bgStyle != "SOLID_BLACK" && bgStyle != "BLURRED_ARTWORK" && bgStyle != "GRADIENT"
-    val backgroundColor = if (useSolidBlack) Color.Black else if (glass) glassSurfaceColor() else MaterialTheme.colorScheme.surfaceContainer
+    val backgroundColor = if (useSolidBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
     val contentColor = if (useSolidBlack || useBlur || useGradient) Color.White else MaterialTheme.colorScheme.onSurface
     val secondaryContentColor = if (useBlur) contentColor else contentColor.copy(alpha = 0.7f)
     val buttonBorderColor = contentColor.copy(alpha = 0.25f)
@@ -253,7 +250,7 @@ fun MiniPlayer(
         border =
             BorderStroke(
                 width = 1.dp,
-                color = if (glass) glassBorderColor() else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
             ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {

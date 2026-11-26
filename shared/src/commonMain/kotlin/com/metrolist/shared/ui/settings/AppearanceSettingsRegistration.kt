@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.AppearanceStyle
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.LibraryGridColumnsRange
@@ -90,11 +89,23 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
         subtitle = stringResource(Res.string.settings_appearance_overview),
     ) {
         group("theme", stringResource(Res.string.appearance_theme)) {
+            val themeChoicesWithGlass =
+                if (supportsNativeBlur() || selectedThemeMode == ThemeMode.LIQUID_GLASS) {
+                    themeChoices + listOf(
+                        SettingsChoice(
+                            ThemeMode.LIQUID_GLASS.name,
+                            stringResource(Res.string.appearance_style_liquid_glass),
+                            preview = { ThemeModePreview(ThemeMode.LIQUID_GLASS) },
+                        ),
+                    )
+                } else {
+                    themeChoices
+                }
             choice(
                 id = "themeMode",
                 title = stringResource(Res.string.theme_mode),
-                valueLabel = themeChoices.first { it.id == selectedThemeMode.name }.label,
-                choices = themeChoices,
+                valueLabel = themeChoicesWithGlass.first { it.id == selectedThemeMode.name }.label,
+                choices = themeChoicesWithGlass,
                 selectedChoiceId = selectedThemeMode.name,
             ) { id ->
                 settings.themeMode = ThemeMode.valueOf(id)
@@ -462,23 +473,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = stringResource(Res.string.appearance_floating_top_bar_description),
                         checked = settings.floatingTopBar,
                     ) { settings.floatingTopBar = it }
-                }
-                val styleChoices =
-                    listOf(
-                        SettingsChoice(AppearanceStyle.EDITORIAL.name, stringResource(Res.string.appearance_style_editorial)),
-                        SettingsChoice(AppearanceStyle.LIQUID_GLASS.name, stringResource(Res.string.appearance_style_liquid_glass)),
-                    )
-                choice(
-                    id = "appearanceStyle",
-                    title = stringResource(Res.string.appearance_style),
-                    valueLabel = styleChoices.first { it.id == settings.appearanceStyle.name }.label,
-                    choices = styleChoices,
-                    selectedChoiceId = settings.appearanceStyle.name,
-                    enabled = supportsNativeBlur(),
-                    description = stringResource(Res.string.appearance_style_summary),
-                ) { id ->
-                    settings.appearanceStyle = AppearanceStyle.valueOf(id)
-                    settings.liquidGlass = id == AppearanceStyle.LIQUID_GLASS.name
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(

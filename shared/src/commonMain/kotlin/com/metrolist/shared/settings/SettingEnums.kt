@@ -12,10 +12,6 @@ enum class ThemeMode {
     DARK,
     AUTO,
     PURE_BLACK,
-}
-
-enum class AppearanceStyle {
-    EDITORIAL,
     LIQUID_GLASS,
 }
 

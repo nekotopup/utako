@@ -115,7 +115,7 @@ internal fun resolveWidgetColorSchemes(
             WidgetColorSchemes(light = dark, dark = dark)
         }
 
-        ThemeMode.AUTO -> {
+        ThemeMode.AUTO, ThemeMode.LIQUID_GLASS -> {
             WidgetColorSchemes(
                 light = buildScheme(isDark = false),
                 dark = buildScheme(isDark = true),

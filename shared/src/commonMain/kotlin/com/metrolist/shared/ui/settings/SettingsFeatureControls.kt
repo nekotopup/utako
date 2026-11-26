@@ -56,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
@@ -370,6 +371,29 @@ internal fun ThemeModePreview(
 
             ThemeMode.PURE_BLACK -> {
                 Box(Modifier.fillMaxSize().background(Color.Black))
+            }
+
+            ThemeMode.LIQUID_GLASS -> {
+                Box(Modifier.fillMaxSize().background(Color(0xFF3A3F47))) {
+                    Box(
+                        Modifier
+                            .align(Alignment.TopStart)
+                            .size(20.dp)
+                            .background(
+                                Brush.radialGradient(listOf(Color(0xFFB9C4CC).copy(alpha = 0.8f), Color.Transparent)),
+                                CircleShape,
+                            ),
+                    )
+                    Box(
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .size(18.dp)
+                            .background(
+                                Brush.radialGradient(listOf(Color(0xFFB9C4CC).copy(alpha = 0.55f), Color.Transparent)),
+                                CircleShape,
+                            ),
+                    )
+                }
             }
         }
     }

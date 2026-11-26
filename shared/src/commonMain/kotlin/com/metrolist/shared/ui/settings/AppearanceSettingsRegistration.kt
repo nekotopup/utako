@@ -38,6 +38,7 @@ import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.utils.supportsNativeBlur
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -461,6 +462,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.floatingTopBar,
                     ) { settings.floatingTopBar = it }
                 }
+                switch(
+                    id = "liquidGlass",
+                    title = stringResource(Res.string.appearance_liquid_glass),
+                    description = stringResource(Res.string.appearance_liquid_glass_description),
+                    checked = settings.liquidGlass && supportsNativeBlur(),
+                    enabled = supportsNativeBlur(),
+                ) { settings.liquidGlass = it }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
                         id = "forceBottomNavBar",

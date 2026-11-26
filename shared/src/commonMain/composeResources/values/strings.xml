@@ -42,6 +42,11 @@
     <!-- Translators: Label for mood and genres in the Home and browse screens. -->
     <string name="mood_and_genres">Moods and genres</string>
     <!-- Translators: Label for footer greeting in the Home. -->
+    <!-- Translators: Time-of-day greeting shown at the top of the Home screen. -->
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_night">Good night</string>
     <!-- Translators: Option or section label for account in the Listen Together and integration settings. -->
     <string name="account">Account</string>
     <!-- Translators: Label for quick picks in the Home and browse screens. -->
@@ -1136,6 +1141,9 @@
     <string name="appearance_floating_top_bar">Floating top bar</string>
     <!-- Translators: Supporting text beneath the floating top bar option in the Appearance settings. -->
     <string name="appearance_floating_top_bar_description">Show the top bar as separate floating rounded buttons instead of a bar attached to the top of the screen.</string>
+    <!-- Translators: Label for the experimental Liquid Glass theme surfaces. -->
+    <string name="appearance_liquid_glass">Liquid Glass (beta)</string>
+    <string name="appearance_liquid_glass_description">Translucent glass surfaces and a glowing backdrop. Experimental; may change or disappear.</string>
     <!-- Translators: Option or section label for swipe song gesture in the Appearance settings. -->
     <string name="appearance_swipe_song_gesture">Swipe song gesture</string>
     <!-- Translators: Supporting text beneath the swipe song gesture option in the Appearance settings. -->

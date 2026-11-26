@@ -165,6 +165,7 @@ data class HomeShelf(
 )
 
 data class HomeContentText(
+    val greeting: String,
     val moodsAndGenres: String,
     val speedDial: String,
     val newReleases: String,

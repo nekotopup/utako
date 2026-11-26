@@ -340,6 +340,13 @@ fun HomeScreen(
                     }
 
                     else -> {
+                        item(key = "home_greeting") {
+                            Text(
+                                text = sharedText.greeting,
+                                style = MaterialTheme.typography.headlineLarge,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            )
+                        }
                         item {
                             ChipShelf(
                                 options = uiState.chips,

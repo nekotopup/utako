@@ -367,6 +367,9 @@ import com.metrolist.shared.ui.screens.SupportPrompt
 import com.metrolist.shared.ui.screens.pageKey
 import com.metrolist.shared.ui.screens.toHomeSection
 import com.metrolist.shared.ui.settings.SettingsPageId
+import com.metrolist.shared.ui.theme.GlassBackground
+import com.metrolist.shared.ui.theme.glassActive
+import com.metrolist.shared.ui.theme.glassAmbientBackground
 import com.metrolist.shared.ui.theme.resolveThemeSeedColor
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.LocalMouseScrollFactors
@@ -476,7 +479,12 @@ fun MetrolistApp(
             ),
         pureBlack = pureBlack,
     ) {
-        val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
+        val appBackground =
+            when {
+                pureBlack -> Color.Black
+                glassActive() -> GlassBackground
+                else -> MaterialTheme.colorScheme.surface
+            }
         val horizontalSystemBars = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
         val playerBackgroundOpaque = MaterialTheme.colorScheme.surfaceContainer.alpha == 1f
         val deviceConnectState by AndroidDeviceConnect.manager.state.collectAsState()
@@ -1058,6 +1066,7 @@ fun MetrolistApp(
                     .fillMaxSize()
                     .then(if (isAndroidTv) Modifier.onFocusChanged { tvAppHasFocus = it.hasFocus }.focusGroup() else Modifier)
                     .contextMenuAnchor(menuAnchor)
+                    .glassAmbientBackground()
                     .drawBehind {
                         val left = horizontalSystemBars.getLeft(this, layoutDirection).toFloat()
                         val right = horizontalSystemBars.getRight(this, layoutDirection).toFloat()
@@ -1446,6 +1455,7 @@ fun MetrolistApp(
                                 containerColor =
                                     when {
                                         pureBlack -> Color.Black
+                                        glassActive() -> Color.Transparent
                                         else -> MaterialTheme.colorScheme.surface
                                     },
                                 onSearchLongClick = { navigator.navigate(Screen.Recognition) },

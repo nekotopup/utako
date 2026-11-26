@@ -35,6 +35,10 @@ import com.metrolist.shared.generated.resources.filter_videos
 import com.metrolist.shared.generated.resources.forgotten_favorites
 import com.metrolist.shared.generated.resources.grid_view
 import com.metrolist.shared.generated.resources.history_sort_listening_time
+import com.metrolist.shared.generated.resources.home_greeting_afternoon
+import com.metrolist.shared.generated.resources.home_greeting_evening
+import com.metrolist.shared.generated.resources.home_greeting_morning
+import com.metrolist.shared.generated.resources.home_greeting_night
 import com.metrolist.shared.generated.resources.home_unavailable
 import com.metrolist.shared.generated.resources.keep_listening
 import com.metrolist.shared.generated.resources.library_cached_songs
@@ -119,6 +123,9 @@ import com.metrolist.shared.ui.components.CollectionFilterBarText
 import com.metrolist.shared.ui.components.PlaylistOrderControlsText
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.pluralStringResource
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -133,8 +140,20 @@ fun albumContentText() =
     )
 
 @Composable
+private fun greetingText(): String =
+    stringResource(
+        when (Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour) {
+            in 5 until 12 -> Res.string.home_greeting_morning
+            in 12 until 18 -> Res.string.home_greeting_afternoon
+            in 18 until 22 -> Res.string.home_greeting_evening
+            else -> Res.string.home_greeting_night
+        },
+    )
+
+@Composable
 fun homeContentText() =
     HomeContentText(
+        greeting = greetingText(),
         moodsAndGenres = stringResource(Res.string.mood_and_genres),
         speedDial = stringResource(Res.string.speed_dial),
         newReleases = stringResource(Res.string.new_releases),

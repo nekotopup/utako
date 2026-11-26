@@ -1,0 +1,3 @@
+v14.0.7
+Added an optional Liquid Glass appearance theme: warm umber surfaces, coral accent, translucent glass chips and floating controls.
+Enable it in Appearance, then theme.

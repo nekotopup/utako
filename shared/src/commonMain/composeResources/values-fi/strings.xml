@@ -304,7 +304,6 @@
     <string name="back">Takaisin</string>
     <string name="appearance_title">Ulkonäkö</string>
     <string name="appearance_theme">Teema</string>
-    <string name="appearance_style">Tyyli</string>
     <string name="appearance_app_icon">Sovelluskuvake</string>
     <string name="appearance_app_icon_credit">Vaihtoehtoiset kuvakkeet on luonut Kayé (@thy_k Discordissa)</string>
     <string name="material_you" translatable="false">Material You</string>

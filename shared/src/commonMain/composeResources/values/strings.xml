@@ -977,7 +977,6 @@
     <!-- Translators: Option or section label for theme in the Appearance settings. -->
     <string name="appearance_theme">Theme</string>
     <!-- Translators: Option or section label for style in the Appearance settings. -->
-    <string name="appearance_style">Appearance style</string>
     <!-- Translators: Option or section label for app icon in the Appearance settings. -->
     <string name="appearance_app_icon">App icon</string>
     <!-- Translators: Option or section label for app icon credit in the Appearance settings. -->
@@ -1138,16 +1137,10 @@
     <string name="appearance_floating_top_bar">Floating top bar</string>
     <!-- Translators: Supporting text beneath the floating top bar option in the Appearance settings. -->
     <string name="appearance_floating_top_bar_description">Show the top bar as separate floating rounded buttons instead of a bar attached to the top of the screen.</string>
-    <!-- Translators: Summary beneath the appearance style option. -->
-    <string name="appearance_style_summary">Choose how surfaces and the Home backdrop are rendered. Requires a device with native blur support.</string>
-    <!-- Translators: Option label for the flat paper-like surface style. -->
-    <string name="appearance_style_editorial">Editorial (paper)</string>
-    <!-- Translators: Supporting text beneath the Editorial option. -->
-    <string name="appearance_style_editorial_description">Flat opaque surfaces, serif titles, thin lines</string>
-    <!-- Translators: Option label for the Liquid Glass surface style. -->
-    <string name="appearance_style_liquid_glass">Liquid Glass</string>
-    <!-- Translators: Supporting text beneath the Liquid Glass option. -->
-    <string name="appearance_style_liquid_glass_description">Translucent blurred glass, ambient glows, and a floating bottom bar</string>
+    <!-- Translators: Option label for the liquid glass theme in the Appearance settings. -->
+    <string name="liquid_glass">Liquid glass</string>
+    <!-- Translators: Supporting text beneath the liquid glass option in the Appearance settings. -->
+    <string name="liquid_glass_description">Warm translucent glass surfaces with a coral accent. Requires blur support.</string>
     <!-- Translators: Option or section label for swipe song gesture in the Appearance settings. -->
     <string name="appearance_swipe_song_gesture">Swipe song gesture</string>
     <!-- Translators: Supporting text beneath the swipe song gesture option in the Appearance settings. -->

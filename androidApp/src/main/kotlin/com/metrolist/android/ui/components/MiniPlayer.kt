@@ -162,6 +162,9 @@ import com.metrolist.shared.ui.haptics.MetrolistHaptics
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.shouldShowMusicVideoSurface
+import com.metrolist.shared.ui.theme.glassBorderColor
+import com.metrolist.shared.ui.theme.glassSurfaceColor
+import com.metrolist.shared.ui.theme.liquidGlassActive
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.ui.utils.nativeBlurCompat
 import com.metrolist.shared.ui.utils.supportsNativeBlur
@@ -657,7 +660,14 @@ internal fun MiniPlayerCard(
                 }
         }
     }
-    val backgroundColor = if (useSolidBlackMiniPlayer) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    // ponytail: glass only when the background style isn't already drawing its own backdrop.
+    val useGlass = liquidGlassActive() && !useSolidBlackMiniPlayer && !useBlurMiniPlayer && !useGradientMiniPlayer
+    val backgroundColor =
+        when {
+            useGlass -> glassSurfaceColor()
+            useSolidBlackMiniPlayer -> Color.Black
+            else -> MaterialTheme.colorScheme.surfaceContainer
+        }
     val contentColor =
         if (useSolidBlackMiniPlayer || useGradientMiniPlayer || useBlurMiniPlayer) Color.White else MaterialTheme.colorScheme.onSurface
     val secondaryContentColor = contentColor.copy(alpha = 0.7f)
@@ -743,7 +753,9 @@ internal fun MiniPlayerCard(
         elevation = 8.dp,
         color = backgroundColor,
         border =
-            if (isModern) {
+            if (useGlass) {
+                BorderStroke(1.dp, glassBorderColor())
+            } else if (isModern) {
                 BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
             } else {
                 null

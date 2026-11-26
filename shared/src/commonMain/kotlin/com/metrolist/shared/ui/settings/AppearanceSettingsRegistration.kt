@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AnimatedCoverResolution
-import com.metrolist.shared.settings.AppearanceStyle
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.LibraryGridColumnsRange
@@ -133,6 +132,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 description = stringResource(Res.string.ui_enhancements_description),
                 checked = settings.uiEnhancements,
             ) { settings.uiEnhancements = it }
+            switch(
+                id = "liquidGlass",
+                title = stringResource(Res.string.liquid_glass),
+                description = stringResource(Res.string.liquid_glass_description),
+                checked = settings.liquidGlass,
+                enabled = supportsNativeBlur(),
+            ) { settings.liquidGlass = it }
             if (!settings.materialYouEnabled && !matugenActive) {
                 custom(
                     id = "themeColor",
@@ -462,23 +468,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = stringResource(Res.string.appearance_floating_top_bar_description),
                         checked = settings.floatingTopBar,
                     ) { settings.floatingTopBar = it }
-                }
-                val styleChoices =
-                    listOf(
-                        SettingsChoice(AppearanceStyle.EDITORIAL.name, stringResource(Res.string.appearance_style_editorial)),
-                        SettingsChoice(AppearanceStyle.LIQUID_GLASS.name, stringResource(Res.string.appearance_style_liquid_glass)),
-                    )
-                choice(
-                    id = "appearanceStyle",
-                    title = stringResource(Res.string.appearance_style),
-                    valueLabel = styleChoices.first { it.id == settings.appearanceStyle.name }.label,
-                    choices = styleChoices,
-                    selectedChoiceId = settings.appearanceStyle.name,
-                    enabled = supportsNativeBlur(),
-                    description = stringResource(Res.string.appearance_style_summary),
-                ) { id ->
-                    settings.appearanceStyle = AppearanceStyle.valueOf(id)
-                    settings.liquidGlass = id == AppearanceStyle.LIQUID_GLASS.name
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
@@ -909,7 +898,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             icon = MetrolistIcons.Outlined.PlayArrow,
             tone = SettingsTone.ROSE,
         ) {
-            group("style", stringResource(Res.string.appearance_style)) {
+            group("style", stringResource(Res.string.appearance_mini_player)) {
                 choice(
                     id = "miniPlayerType",
                     title = stringResource(Res.string.appearance_mini_player_type),

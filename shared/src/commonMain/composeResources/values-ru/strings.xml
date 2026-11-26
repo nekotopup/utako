@@ -320,7 +320,6 @@
     <string name="back">Назад</string>
     <string name="appearance_title">Внешний вид</string>
     <string name="appearance_theme">Тема</string>
-    <string name="appearance_style">Стиль</string>
     <string name="appearance_app_icon">Иконка приложения</string>
     <string name="appearance_app_icon_credit">Альтернативные иконки от Kayé (@thy_k в Discord)</string>
     <string name="material_you" translatable="false">Material You</string>

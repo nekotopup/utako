@@ -312,7 +312,6 @@
     <string name="back">Retour</string>
     <string name="appearance_title">Apparence</string>
     <string name="appearance_theme">Thème</string>
-    <string name="appearance_style">Style</string>
     <string name="appearance_app_icon">Icône de l\u0027application</string>
     <string name="appearance_app_icon_credit">Icônes alternatives par Kayé (@thy_k sur Discord)</string>
     <string name="material_you_description">Utilise la palette de couleurs Material You</string>

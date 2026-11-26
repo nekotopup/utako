@@ -45,9 +45,11 @@ import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.ui.theme.MetrolistShapes
 import com.metrolist.shared.ui.theme.ThemeColorExtractor
 import com.metrolist.shared.ui.theme.animateColorScheme
+import com.metrolist.shared.ui.theme.liquidGlassActive
 import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.pureBlack
 import com.metrolist.shared.ui.theme.themeColorScheme
+import com.metrolist.shared.ui.theme.warmDarkLiquidGlassColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -116,13 +118,17 @@ fun MetrolistTheme(
             }
         }
 
+    val liquidGlass = liquidGlassActive()
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
-            }
+        remember(baseColorScheme, pureBlack, darkTheme, liquidGlass) {
+            val scheme =
+                if (darkTheme && pureBlack) {
+                    baseColorScheme.pureBlack()
+                } else {
+                    baseColorScheme
+                }
+            // Glass mode is always the warm dark backdrop, so it wins over pure black.
+            if (liquidGlass) warmDarkLiquidGlassColorScheme(scheme) else scheme
         }
 
     val motionScheme = remember { MotionScheme.expressive() }

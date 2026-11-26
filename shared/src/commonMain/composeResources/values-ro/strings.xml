@@ -312,7 +312,6 @@
     <string name="back">Înapoi</string>
     <string name="appearance_title">Aspect</string>
     <string name="appearance_theme">Temă</string>
-    <string name="appearance_style">Stil</string>
     <string name="appearance_app_icon">Pictograma aplicației</string>
     <string name="appearance_app_icon_credit">Pictograme alternative de Kayé (@thy_k pe Discord)</string>
     <string name="material_you" translatable="false">Material You</string>

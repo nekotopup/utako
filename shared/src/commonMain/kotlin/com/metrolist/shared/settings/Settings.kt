@@ -82,12 +82,10 @@ import com.metrolist.shared.constants.EqualizerCurrentProfileJsonKey
 import com.metrolist.shared.constants.EqualizerEnabledKey
 import com.metrolist.shared.constants.EqualizerProfilesJsonKey
 import com.metrolist.shared.constants.ExplicitOnlyKey
-import com.metrolist.shared.constants.AppearanceStyleKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerArtworkPlaybackKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerCookieArtworkKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
 import com.metrolist.shared.constants.FloatingNavBarKey
-import com.metrolist.shared.constants.LiquidGlassKey
 import com.metrolist.shared.constants.FloatingTopBarKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
 import com.metrolist.shared.constants.GitHubNTransformConfigUrlKey
@@ -126,6 +124,7 @@ import com.metrolist.shared.constants.LikedSongsCustomOrdersJsonKey
 import com.metrolist.shared.constants.LikedSongsOrderAccountKey
 import com.metrolist.shared.constants.LikedSongsOrderCustomizedKey
 import com.metrolist.shared.constants.LikedSongsRecencyJsonKey
+import com.metrolist.shared.constants.LiquidGlassKey
 import com.metrolist.shared.constants.ListenBrainzApiUrlKey
 import com.metrolist.shared.constants.ListenTogetherEnabledKey
 import com.metrolist.shared.constants.ListenTogetherServerMetadataKey
@@ -427,9 +426,8 @@ class Settings(
     var forceBottomNavBar by preference(ForceBottomNavBarKey, false)
     var slimNavBar by preference(SlimNavBarKey, false)
     var floatingNavBar by preference(FloatingNavBarKey, false)
-    var floatingTopBar by preference(FloatingTopBarKey, false)
     var liquidGlass by preference(LiquidGlassKey, false)
-    var appearanceStyle by preference(AppearanceStyleKey, AppearanceStyle.EDITORIAL)
+    var floatingTopBar by preference(FloatingTopBarKey, false)
     var floatingSearch by preference(false)
     var voiceSearchEnabled by preference(VoiceSearchEnabledKey, true)
 

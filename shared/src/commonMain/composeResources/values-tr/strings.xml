@@ -308,7 +308,6 @@
     <string name="back">Geri</string>
     <string name="appearance_title">Görünüm</string>
     <string name="appearance_theme">Tema</string>
-    <string name="appearance_style">Stil</string>
     <string name="appearance_app_icon">Uygulama simgesi</string>
     <string name="appearance_app_icon_credit">Alternatif simgeler: Kayé (Discord: @thy_k)</string>
     <string name="material_you" translatable="false">Material You</string>

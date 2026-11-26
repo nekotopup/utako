@@ -304,7 +304,6 @@
     <string name="back">Terug</string>
     <string name="appearance_title">Uiterlijk</string>
     <string name="appearance_theme">Thema</string>
-    <string name="appearance_style">Stijl</string>
     <string name="appearance_app_icon">App pictogram</string>
     <string name="appearance_app_icon_credit">Alternatieve iconen door Kayé (@thy_k op Discord)</string>
     <string name="material_you_description">Gebruik een gegenereerd Material You-kleurenschema</string>

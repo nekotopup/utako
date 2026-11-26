@@ -297,7 +297,6 @@
     <string name="back">Späť</string>
     <string name="appearance_title">Vzhľad</string>
     <string name="appearance_theme">Téma</string>
-    <string name="appearance_style">Štýl</string>
     <string name="appearance_app_icon">Ikona aplikácie</string>
     <string name="appearance_app_icon_credit">Alternatívne ikony od Kayé (@thy_k na Discorde)</string>
     <string name="material_you_description">Použite vygenerovanú farebnú schému Material You</string>

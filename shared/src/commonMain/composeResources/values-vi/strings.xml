@@ -710,7 +710,6 @@
     <string name="settings_search_no_results_desc">Không có kết quả cho "%1$s"</string>
     <string name="search_no_results">Không tìm thấy kết quả</string>
     <string name="back">Quay lại</string>
-    <string name="appearance_style">Kiểu</string>
     <string name="appearance_app_icon">Biểu tượng ứng dụng</string>
     <string name="appearance_app_icon_credit">Biểu tượng thay thế do Kayé (@thy_k trên Discord) thiết kế</string>
     <string name="material_you_description">Dùng bảng màu Material được tạo tự động</string>

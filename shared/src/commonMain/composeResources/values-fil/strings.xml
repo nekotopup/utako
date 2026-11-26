@@ -295,7 +295,6 @@
     <string name="back">Balik</string>
     <string name="appearance_title">Hitsura</string>
     <string name="appearance_theme">Tema</string>
-    <string name="appearance_style">Style</string>
     <string name="appearance_app_icon">Icon ng app</string>
     <string name="appearance_app_icon_credit">Mga alternate icon ni Kayé (@thy_k sa Discord)</string>
     <string name="material_you_description">Gumamit ng generated na Material color scheme</string>

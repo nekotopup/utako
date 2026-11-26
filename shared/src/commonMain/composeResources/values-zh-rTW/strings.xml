@@ -720,7 +720,6 @@
     <string name="settings_search_no_results_desc">找不到相對%1$s的項目</string>
     <string name="search_no_results">搜尋無結果</string>
     <string name="back">返回</string>
-    <string name="appearance_style">樣式</string>
     <string name="appearance_app_icon">應用程式圖示</string>
     <string name="appearance_app_icon_credit">由 Kayé 提供替代圖示 (Discord: @thy_k)</string>
     <string name="material_you_description">使用自動產生的色彩配置</string>

@@ -89,14 +89,18 @@ fun MetrolistTheme(
     content: @Composable () -> Unit,
 ) {
     val baseColorScheme = colorScheme ?: rememberDynamicColorScheme(seedColor, darkTheme)
+    val liquidGlass = liquidGlassActive()
 
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
-            }
+        remember(baseColorScheme, pureBlack, darkTheme, liquidGlass) {
+            val scheme =
+                if (darkTheme && pureBlack) {
+                    baseColorScheme.pureBlack()
+                } else {
+                    baseColorScheme
+                }
+            // Glass mode is always the warm dark backdrop, so it wins over pure black.
+            if (liquidGlass) warmDarkLiquidGlassColorScheme(scheme) else scheme
         }
 
     val motionScheme = remember { MotionScheme.expressive() }

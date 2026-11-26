@@ -304,7 +304,6 @@
     <string name="back">फर्कनुहोस्</string>
     <string name="appearance_title">रुप</string>
     <string name="appearance_theme">थीम</string>
-    <string name="appearance_style">स्टाइल</string>
     <string name="appearance_app_icon">एप आइकन</string>
     <string name="appearance_app_icon_credit">वैकलपिक आइकन Kayé (@thy_k on Discord) द्वारा</string>
     <string name="material_you" translatable="false">Material You</string>

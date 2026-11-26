@@ -1,3 +1,6 @@
+---v14.0.7
+# New Liquid Glass theme
+Added an optional Liquid Glass appearance theme with warm umber surfaces, a coral accent, translucent glass chips and floating controls.
 ---v14.0.1
 # Fixes after 14.0.0
 Metrolist 14.0.1 fixes upgrades from 13.x, playback and desktop stability, and brings back several 13.x features.

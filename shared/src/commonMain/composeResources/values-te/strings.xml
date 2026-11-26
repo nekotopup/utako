@@ -302,7 +302,6 @@
     <string name="back">వెనక</string>
     <string name="appearance_title">ప్రదర్శన</string>
     <string name="appearance_theme">థీమ్</string>
-    <string name="appearance_style">శైలి</string>
     <string name="appearance_app_icon">యాప్ కోసం చిహ్నం</string>
     <string name="appearance_app_icon_credit">ద్వారా చిహ్నములు Kayé (Discord లో @thy_k .) రూపకల్పన చేశారు</string>
     <string name="song_artwork_colors">పాట చిత్రాలు నుంచి రంగులు తీసి వాడండి</string>

@@ -307,7 +307,6 @@
     <string name="back">Enrere</string>
     <string name="appearance_title">Aspecte</string>
     <string name="appearance_theme">Tema</string>
-    <string name="appearance_style">Estil</string>
     <string name="appearance_app_icon">Icona de l’aplicació</string>
     <string name="appearance_app_icon_credit">Icones alternatives de Kayé (@thy_k a Discord)</string>
     <string name="material_you" translatable="false">Material You</string>

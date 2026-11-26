@@ -285,7 +285,6 @@
     <string name="back">Kembali</string>
     <string name="appearance_title">Tampilan</string>
     <string name="appearance_theme">Tema</string>
-    <string name="appearance_style">Gaya</string>
     <string name="appearance_app_icon">Ikon aplikasi</string>
     <string name="material_you" translatable="false">Material You</string>
     <string name="material_you_description">Gunakan skema warna Material yang dihasilkan</string>

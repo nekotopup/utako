@@ -110,12 +110,12 @@ internal fun resolveWidgetColorSchemes(
             WidgetColorSchemes(light = light, dark = light)
         }
 
-        ThemeMode.DARK, ThemeMode.PURE_BLACK -> {
+        ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.LIQUID_GLASS -> {
             val dark = buildScheme(isDark = true)
             WidgetColorSchemes(light = dark, dark = dark)
         }
 
-        ThemeMode.AUTO, ThemeMode.LIQUID_GLASS -> {
+        ThemeMode.AUTO -> {
             WidgetColorSchemes(
                 light = buildScheme(isDark = false),
                 dark = buildScheme(isDark = true),

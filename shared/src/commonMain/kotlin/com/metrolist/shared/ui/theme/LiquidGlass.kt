@@ -17,42 +17,36 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 
 /**
- * Liquid Glass uses a translucent surface tint over the app background.
+ * Liquid Glass uses a translucent white surface over the ambient backdrop.
  * ponytail: no true backdrop blur — Compose cannot sample the layer behind a
  * composable. Upgrade to a RenderEffect backdrop pass if Android exposes one.
  */
 @Composable
 @ReadOnlyComposable
-fun glassSurfaceColor(): Color {
-    val base = MaterialTheme.colorScheme.surfaceContainer
-    return if (Settings.shared.liquidGlass && supportsNativeBlur()) {
-        base.copy(alpha = GLASS_SURFACE_ALPHA)
+fun glassSurfaceColor(): Color =
+    if (glassActive()) {
+        GlassSurface
     } else {
-        base
+        MaterialTheme.colorScheme.surfaceContainer
     }
-}
 
 @Composable
 @ReadOnlyComposable
-fun glassBorderColor(): Color {
-    val base = MaterialTheme.colorScheme.outline
-    return if (Settings.shared.liquidGlass && supportsNativeBlur()) {
-        base.copy(alpha = GLASS_BORDER_ALPHA)
+fun glassBorderColor(): Color =
+    if (glassActive()) {
+        GlassBorder
     } else {
-        base.copy(alpha = 0.25f)
+        MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
     }
-}
 
 @Composable
 @ReadOnlyComposable
-fun glassSurfaceColorHigh(): Color {
-    val base = MaterialTheme.colorScheme.surfaceContainerHigh
-    return if (Settings.shared.liquidGlass && supportsNativeBlur()) {
-        base.copy(alpha = GLASS_SURFACE_ALPHA)
+fun glassSurfaceColorHigh(): Color =
+    if (glassActive()) {
+        GlassSurfaceHigh
     } else {
-        base
+        MaterialTheme.colorScheme.surfaceContainerHigh
     }
-}
 
 /** True when the Liquid Glass toggle is on and the device can blur. */
 @Composable
@@ -60,37 +54,44 @@ fun glassSurfaceColorHigh(): Color {
 fun glassActive(): Boolean = Settings.shared.liquidGlass && supportsNativeBlur()
 
 /**
- * Ambient backdrop for the Liquid Glass look: the theme surface plus two soft
- * radial glows (primary and secondary tint) bleeding in from opposite corners.
+ * Ambient backdrop for the Liquid Glass look: the near-black base plus two soft
+ * radial glows (violet upper-left, teal lower-right).
  * Returns [modifier] unchanged when the toggle is off or blur is unsupported.
  */
 @Composable
 @ReadOnlyComposable
 fun Modifier.glassAmbientBackground(): Modifier {
     if (!glassActive()) return this
-    val glowA = MaterialTheme.colorScheme.primary
-    val glowB = MaterialTheme.colorScheme.secondary
-    val base = MaterialTheme.colorScheme.surface
     return drawBehind {
-        drawRect(base)
+        drawRect(GlassBackground)
         val reach = maxOf(size.width, size.height) * 0.85f
         drawRect(
             brush = Brush.radialGradient(
-                colors = listOf(glowA.copy(alpha = GLASS_GLOW_ALPHA), Color.Transparent),
-                center = Offset(size.width * 0.18f, size.height * -0.05f),
+                colors = listOf(GlassGlowViolet, Color.Transparent),
+                center = Offset(size.width * 0.10f, size.height * -0.10f),
                 radius = reach,
             ),
         )
         drawRect(
             brush = Brush.radialGradient(
-                colors = listOf(glowB.copy(alpha = GLASS_GLOW_ALPHA), Color.Transparent),
-                center = Offset(size.width * 1.02f, size.height * 1.02f),
+                colors = listOf(GlassGlowTeal, Color.Transparent),
+                center = Offset(size.width * 1.05f, size.height * 1.05f),
                 radius = reach * 0.9f,
             ),
         )
     }
 }
 
-private const val GLASS_SURFACE_ALPHA = 0.60f
-private const val GLASS_BORDER_ALPHA = 0.30f
-private const val GLASS_GLOW_ALPHA = 0.18f
+/** Cool violet highlight used for emphasised glass text and accents. */
+val GlassAccent = Color(0xFFC5B9F3)
+
+/** Near-black base the glass glows sit on. */
+val GlassBackground = Color(0xFF090B12)
+
+// White over the backdrop, matching the reference surface and border tokens.
+private val GlassSurface = Color.White.copy(alpha = 0.047f)
+private val GlassSurfaceHigh = Color.White.copy(alpha = 0.075f)
+private val GlassBorder = Color.White.copy(alpha = 0.13f)
+
+private val GlassGlowViolet = Color(0xFF5755D9).copy(alpha = 0.26f)
+private val GlassGlowTeal = Color(0xFF479DBD).copy(alpha = 0.17f)

@@ -85,6 +85,7 @@ import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.GlassBackground
 import com.metrolist.shared.ui.theme.parseThemeSeedColor
 import com.metrolist.shared.ui.theme.themeColorScheme
 import org.jetbrains.compose.resources.stringResource
@@ -374,13 +375,13 @@ internal fun ThemeModePreview(
             }
 
             ThemeMode.LIQUID_GLASS -> {
-                Box(Modifier.fillMaxSize().background(Color(0xFF3A3F47))) {
+                Box(Modifier.fillMaxSize().background(GlassBackground)) {
                     Box(
                         Modifier
                             .align(Alignment.TopStart)
                             .size(20.dp)
                             .background(
-                                Brush.radialGradient(listOf(Color(0xFFB9C4CC).copy(alpha = 0.8f), Color.Transparent)),
+                                Brush.radialGradient(listOf(Color(0xFF5755D9).copy(alpha = 0.85f), Color.Transparent)),
                                 CircleShape,
                             ),
                     )
@@ -389,7 +390,7 @@ internal fun ThemeModePreview(
                             .align(Alignment.BottomEnd)
                             .size(18.dp)
                             .background(
-                                Brush.radialGradient(listOf(Color(0xFFB9C4CC).copy(alpha = 0.55f), Color.Transparent)),
+                                Brush.radialGradient(listOf(Color(0xFF479DBD).copy(alpha = 0.7f), Color.Transparent)),
                                 CircleShape,
                             ),
                     )

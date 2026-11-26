@@ -1364,8 +1364,8 @@ class Settings(
     fun getCurrentThemeIsDark(): Boolean =
         when (themeMode) {
             ThemeMode.LIGHT -> false
-            ThemeMode.DARK, ThemeMode.PURE_BLACK -> true
-            ThemeMode.AUTO, ThemeMode.LIQUID_GLASS -> systemInDarkTheme
+            ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.LIQUID_GLASS -> true
+            ThemeMode.AUTO -> systemInDarkTheme
         }
 
     fun isPureBlackTheme(darkTheme: Boolean = getCurrentThemeIsDark()): Boolean =

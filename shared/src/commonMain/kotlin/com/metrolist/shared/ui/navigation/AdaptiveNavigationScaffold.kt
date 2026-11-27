@@ -292,6 +292,7 @@ fun <T> AdaptiveNavigationScaffold(
     floatingSeparateKey: T? = null,
     onFloatingNavigationHeightChanged: (Dp) -> Unit = {},
     onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
+    floatingTrailingItem: (@Composable () -> Unit)? = null,
     navigationSuiteType: NavigationSuiteType = layout.navigationSuiteType,
     navigationSuiteColors: NavigationSuiteColors = NavigationSuiteDefaults.colors(),
     containerColor: Color = Color.Transparent,
@@ -412,6 +413,7 @@ fun <T> AdaptiveNavigationScaffold(
                                 separateKey = floatingSeparateKey,
                                 itemModifier = itemModifier,
                                 onBarHeightChanged = onFloatingNavigationHeightChanged,
+                                trailingItem = floatingTrailingItem,
                             )
                         }
                     }

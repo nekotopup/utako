@@ -117,6 +117,7 @@ fun MetrolistNavigationScaffold(
     onSearchLongClick: () -> Unit,
     floatingNavigation: Boolean = false,
     onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
+    navbarTrailingItem: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
     selectedItemFocusRequester: FocusRequester = FocusRequester.Default,
     bottomExitFocusRequester: FocusRequester = FocusRequester.Default,
@@ -206,7 +207,8 @@ fun MetrolistNavigationScaffold(
         navigationVisible = navigationVisible,
         floatingNavigation = useFloatingNavigation,
         onFloatingNavigationOccupiedHeightChanged = onFloatingNavigationOccupiedHeightChanged,
-        floatingSeparateKey = Screen.Search.takeIf { it in screens },
+        floatingTrailingItem = navbarTrailingItem,
+        floatingSeparateKey = null,
         navigationSuiteType = navigationSuiteType,
         navigationSuiteColors =
             NavigationSuiteDefaults.colors(

@@ -184,7 +184,6 @@ import com.metrolist.android.ui.component.LocalMenuState
 import com.metrolist.android.ui.component.MenuState
 import com.metrolist.android.ui.component.TabTopBarHeight
 import com.metrolist.android.ui.component.TopBarIconButton
-import com.metrolist.android.ui.component.floatingBarCircle
 import com.metrolist.android.ui.components.AccountMenu
 import com.metrolist.android.ui.components.DesktopCaptionBar
 import com.metrolist.android.ui.components.DesktopMiniPlayerHeight
@@ -1457,6 +1456,9 @@ fun MetrolistApp(
                                 onFloatingNavigationOccupiedHeightChanged = {
                                     floatingNavBarHeight = it
                                 },
+                                navbarTrailingItem = {
+                                    appAccountButton(Modifier)
+                                },
                                 selectedItemFocusRequester = selectedRailFocusRequester,
                                 bottomExitFocusRequester =
                                     if (shouldRenderMiniPlayer) {
@@ -1624,9 +1626,6 @@ fun MetrolistApp(
                                                                 modifier = Modifier.size(24.dp),
                                                             )
                                                         }
-                                                    }
-                                                    if (!hasDesktopCaption) {
-                                                        appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier)
                                                     }
                                                 }
                                                 if (useFloatingTopBar) {

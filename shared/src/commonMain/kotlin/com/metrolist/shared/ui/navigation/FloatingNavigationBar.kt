@@ -69,6 +69,7 @@ internal fun <T> FloatingNavigation(
     separateKey: T?,
     itemModifier: @Composable (T) -> Modifier,
     onBarHeightChanged: (Dp) -> Unit,
+    trailingItem: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
@@ -92,6 +93,7 @@ internal fun <T> FloatingNavigation(
             onSelect = onSelect,
             separateKey = separateKey,
             itemModifier = itemModifier,
+            trailingItem = trailingItem,
             modifier =
                 Modifier.onSizeChanged { size ->
                     onBarHeightChanged(with(density) { size.height.toDp() })
@@ -107,6 +109,7 @@ private fun <T> FloatingNavigationBar(
     onSelect: (T) -> Unit,
     separateKey: T?,
     itemModifier: @Composable (T) -> Modifier,
+    trailingItem: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val pillItems = items.filter { it.key != separateKey }
@@ -144,6 +147,14 @@ private fun <T> FloatingNavigationBar(
                         onClick = { onSelect(item.key) },
                         modifier = itemModifier(item.key),
                     )
+                }
+                if (trailingItem != null) {
+                    Box(
+                        modifier = Modifier.padding(start = 4.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        trailingItem()
+                    }
                 }
             }
         }

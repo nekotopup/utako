@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.design.expressive.theme.ExpressiveMiniPlayerShape
+import com.metrolist.shared.ui.theme.liquidGlassRimGlow
 import com.metrolist.shared.ui.utils.settled
 
 internal val LocalPlayerSheetContainer = staticCompositionLocalOf<PlayerSheetContainerState?> { null }
@@ -71,6 +72,7 @@ fun PlayerSheetSurface(
     elevation: Dp,
     border: BorderStroke? = null,
     expressive: Boolean = false,
+    glassRim: Boolean = false,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
@@ -82,21 +84,24 @@ fun PlayerSheetSurface(
     SideEffect { container?.style = style }
     val shape = remember(style) { style.shape(0f) }
     val surfaceModifier =
-        modifier.then(if (onClick != null) Modifier.focusOutline(shape) else Modifier).then(
-            if (container == null) {
-                Modifier
-            } else {
-                Modifier.onGloballyPositioned { child ->
-                    container.coordinates?.takeIf { it.isAttached }?.let { parent ->
-                        container.bounds =
-                            Rect(
-                                parent.localPositionOf(child, Offset.Zero),
-                                parent.localPositionOf(child, Offset(child.size.width.toFloat(), child.size.height.toFloat())),
-                            )
+        modifier
+            .then(if (glassRim) Modifier.liquidGlassRimGlow(shape) else Modifier)
+            .then(if (onClick != null) Modifier.focusOutline(shape) else Modifier)
+            .then(
+                if (container == null) {
+                    Modifier
+                } else {
+                    Modifier.onGloballyPositioned { child ->
+                        container.coordinates?.takeIf { it.isAttached }?.let { parent ->
+                            container.bounds =
+                                Rect(
+                                    parent.localPositionOf(child, Offset.Zero),
+                                    parent.localPositionOf(child, Offset(child.size.width.toFloat(), child.size.height.toFloat())),
+                                )
+                        }
                     }
-                }
-            },
-        )
+                },
+            )
     val surfaceColor = if (container == null) color else Color.Transparent
     val surfaceElevation = if (container == null) elevation else 0.dp
     val surfaceBorder = if (container == null) border else null

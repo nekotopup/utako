@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.theme.glassSurfaceColor
 import com.metrolist.shared.ui.theme.liquidGlassActive
+import com.metrolist.shared.ui.theme.liquidGlassRimGlow
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
@@ -121,7 +122,11 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier =
+                Modifier
+                    .wrapContentWidth()
+                    .height(FloatingBarHeight)
+                    .liquidGlassRimGlow(CircleShape),
             shape = CircleShape,
             color = if (liquidGlassActive()) glassSurfaceColor() else MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,

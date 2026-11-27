@@ -209,6 +209,7 @@ fun ExpressiveMiniPlayer(
         onClick = onExpand,
         cornerRadius = ExpressiveMiniPlayerCornerRadius,
         expressive = true,
+        glassRim = liquidGlassActive(),
         color = containerColor,
         elevation = 3.dp,
     ) {

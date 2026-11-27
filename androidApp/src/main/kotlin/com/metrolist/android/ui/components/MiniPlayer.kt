@@ -751,6 +751,7 @@ internal fun MiniPlayerCard(
                 },
         cornerRadius = cornerRadius,
         elevation = 8.dp,
+        glassRim = useGlass,
         color = backgroundColor,
         border =
             if (useGlass) {

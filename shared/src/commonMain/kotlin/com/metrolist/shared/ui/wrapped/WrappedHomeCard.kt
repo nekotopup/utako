@@ -43,6 +43,7 @@ import com.metrolist.shared.generated.resources.wrapped_home_time_plays
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.liquidGlassActive
+import com.metrolist.shared.ui.theme.liquidGlassRimGlow
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -106,7 +107,11 @@ private fun WrappedHomeCardContent(
     val yearColor = c.primary
     Surface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .liquidGlassRimGlow(RoundedCornerShape(28.dp)),
         shape = RoundedCornerShape(28.dp),
         color = container,
         contentColor = content,

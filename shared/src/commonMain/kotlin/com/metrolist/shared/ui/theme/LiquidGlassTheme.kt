@@ -6,9 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 
@@ -21,6 +25,10 @@ val LiquidGlassCoral = Color(0xFFE0795A)
 const val GLASS_SURFACE_ALPHA = 0.62f
 const val GLASS_BORDER_ALPHA = 0.20f
 const val GLASS_GLOW_ALPHA = 0.16f
+const val GLASS_RIM_ALPHA = 0.28f
+const val GLASS_RIM_SOFT_ALPHA = 0.12f
+const val GLASS_RIM_WIDTH_DP = 1.5f
+const val GLASS_RIM_SOFT_WIDTH_DP = 5f
 
 /** True only when the toggle is on AND the platform can blur natively. */
 @Composable
@@ -61,6 +69,30 @@ fun glassSurfaceColor(): Color = MaterialTheme.colorScheme.surface.copy(alpha = 
 @Composable
 @ReadOnlyComposable
 fun glassBorderColor(): Color = Color.White.copy(alpha = GLASS_BORDER_ALPHA)
+
+/**
+ * White rim glow along the shape's edge: a soft wide pass plus a crisp hairline pass.
+ * No-op when Liquid Glass is inactive.
+ */
+@Composable
+fun Modifier.liquidGlassRimGlow(shape: Shape): Modifier {
+    if (!liquidGlassActive()) return this
+    return drawWithContent {
+        drawContent()
+        val outline = shape.createOutline(size, layoutDirection, this)
+        val glowBrush =
+            Brush.verticalGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = GLASS_RIM_ALPHA),
+                    Color.White.copy(alpha = GLASS_RIM_SOFT_ALPHA),
+                ),
+            )
+        // ponytail: a centered stroke clips half its width at the edge; the wide pass keeps the
+        // halo readable. Switch to an inset path stroke if it ever looks heavy.
+        drawOutline(outline, brush = glowBrush, alpha = 0.85f, style = Stroke(GLASS_RIM_SOFT_WIDTH_DP.dp.toPx()))
+        drawOutline(outline, brush = glowBrush, style = Stroke(GLASS_RIM_WIDTH_DP.dp.toPx()))
+    }
+}
 
 /** Warm umber gradient backdrop + two coral glows. No-op when inactive. */
 @Composable

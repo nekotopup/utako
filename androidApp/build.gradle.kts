@@ -264,7 +264,7 @@ android {
         applicationId = "com.utako.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 161
+        versionCode = 162
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

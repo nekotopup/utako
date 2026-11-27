@@ -1,3 +1,6 @@
+---v14.0.8
+# UI improvements
+Added a translucent glass fill inside the Liquid Glass rim glow. The Beranda header title now follows the theme accent color. The bottom navbar floats by default on all themes, showing Beranda, Cari, and Koleksi. Pengaturan moved to the account menu; Statistik and Integrasi are now accessed from inside Pengaturan.
 ---v14.0.7
 # New Liquid Glass theme
 Added an optional Liquid Glass appearance theme with warm umber surfaces, a coral accent, translucent glass chips and floating controls.

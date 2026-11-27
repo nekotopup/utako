@@ -1,0 +1,3 @@
+v14.0.10
+The search button now sits inside the floating navbar pill.
+The profile icon moved from the top-right corner into the navbar, beside Koleksi.

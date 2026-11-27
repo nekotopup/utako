@@ -1,3 +1,6 @@
+---v14.0.10
+# Navbar improvements
+The search button now sits inside the floating navbar pill, and the profile icon moved from the top-right corner into the navbar beside Koleksi.
 ---v14.0.9
 # UI improvements
 Added a translucent glass fill inside the Liquid Glass rim glow. The Beranda header title now follows the theme accent color. The bottom navbar floats by default on all themes, showing Beranda, Cari, and Koleksi. Pengaturan moved to the account menu; Statistik and Integrasi are now accessed from inside Pengaturan.

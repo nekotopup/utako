@@ -47,7 +47,7 @@ fun AccountMenu(
         onTokenLogin = onNavigateToTokenLogin,
         onSwitchChannel = onNavigateToSwitchChannel,
         onNavigateToHistory = onNavigateToHistory,
-        onNavigateToStatistics = onNavigateToStatistics,
+        onNavigateToStatistics = onNavigateToStatistics ?: {},
         onNavigateToIntegrations = onNavigateToIntegrations ?: {},
         showStatistics = false,
         showIntegrations = false,

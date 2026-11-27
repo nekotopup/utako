@@ -213,6 +213,7 @@ private fun <T> FloatingNavigationItem(
                     indication = ripple(),
                 ).padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
         Icon(imageVector = item.selectedIcon, contentDescription = null, tint = contentColor)
         Text(

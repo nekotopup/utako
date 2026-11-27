@@ -126,6 +126,8 @@ import com.metrolist.shared.settings.Settings as SharedPreferences
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToDownloads: () -> Unit,
+    onNavigateToStatistics: () -> Unit = {},
+    onNavigateToIntegrations: () -> Unit = {},
     onNavigateToArtist: (String) -> Unit = {},
     initialPage: SettingsPageId? = null,
 ) {
@@ -357,6 +359,8 @@ fun SettingsScreen(
                 add(SettingsPageId.PLAYBACK_BENCHMARK)
             }
             add(SettingsPageId.ANDROID_AUTO)
+            add(SettingsPageId.STATISTICS)
+            add(SettingsPageId.INTEGRATIONS)
         }
 
     fun openSupportedLinks() {
@@ -421,7 +425,7 @@ fun SettingsScreen(
                         },
                     availablePages = availablePages,
                     initialPage = initialPage,
-                    externalPages = setOf(SettingsPageId.SUPPORTED_LINKS),
+                    externalPages = setOf(SettingsPageId.SUPPORTED_LINKS, SettingsPageId.STATISTICS, SettingsPageId.INTEGRATIONS),
                     onPageChanged = { page ->
                         if (page != currentPage) {
                             currentPage?.let(pageViewModels::clearKey)
@@ -493,7 +497,12 @@ fun SettingsScreen(
                     fontDownloadActions = fontDownloadActions,
                     onClearSearchHistory = searchViewModel.shared::clearSearchHistory,
                     onOpenPage = { page ->
-                        if (page == SettingsPageId.SUPPORTED_LINKS) openSupportedLinks()
+                        when (page) {
+                            SettingsPageId.SUPPORTED_LINKS -> openSupportedLinks()
+                            SettingsPageId.STATISTICS -> onNavigateToStatistics()
+                            SettingsPageId.INTEGRATIONS -> onNavigateToIntegrations()
+                            else -> Unit
+                        }
                     },
                     pageContent = { page, onBack, onNavigate ->
                         CompositionLocalProvider(

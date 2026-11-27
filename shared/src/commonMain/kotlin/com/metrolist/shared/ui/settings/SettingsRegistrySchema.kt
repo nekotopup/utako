@@ -64,6 +64,8 @@ enum class SettingsPageId {
     DEVICE_CONNECT,
     LISTEN_TOGETHER,
     EQUALIZER,
+    STATISTICS,
+    INTEGRATIONS,
 }
 
 enum class SettingsChangeEffect {

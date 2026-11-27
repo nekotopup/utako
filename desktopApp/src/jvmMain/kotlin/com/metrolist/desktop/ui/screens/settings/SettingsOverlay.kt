@@ -131,6 +131,8 @@ fun SettingsOverlay(colorScheme: ColorScheme) {
             add(SettingsPageId.UPDATES)
             add(SettingsPageId.ABOUT)
             if (devtoolsUnlocked) add(SettingsPageId.DEVTOOLS)
+            add(SettingsPageId.STATISTICS)
+            add(SettingsPageId.INTEGRATIONS)
         }
     val availablePages =
         customPages +
@@ -486,6 +488,22 @@ fun SettingsOverlay(colorScheme: ColorScheme) {
                             Settings.shared.toggleHomeSectionVisibility(sectionTitle, visible)
                         },
                         onClearSearchHistory = SearchState::clearSearchHistory,
+                        externalPages = setOf(SettingsPageId.STATISTICS, SettingsPageId.INTEGRATIONS),
+                        onOpenPage = { page ->
+                            when (page) {
+                                SettingsPageId.STATISTICS -> {
+                                    UiState.showSettings = false
+                                    DesktopNavigation.navigate(Screen.Statistics)
+                                }
+
+                                SettingsPageId.INTEGRATIONS -> {
+                                    UiState.showSettings = false
+                                    UiState.showIntegrationsSettings = true
+                                }
+
+                                else -> Unit
+                            }
+                        },
                         privacyDiagnosticActions = privacyDiagnosticActions,
                         fontPrimaryActions = fontPrimaryActions,
                         fontDownloadActions = fontDownloadActions,

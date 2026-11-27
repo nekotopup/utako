@@ -26,6 +26,7 @@ val LiquidGlassCoral = Color(0xFFE0795A)
 const val GLASS_SURFACE_ALPHA = 0.62f
 const val GLASS_BORDER_ALPHA = 0.20f
 const val GLASS_GLOW_ALPHA = 0.16f
+const val GLASS_FILL_ALPHA = 0.08f
 const val GLASS_RIM_ALPHA = 0.28f
 const val GLASS_RIM_SOFT_ALPHA = 0.12f
 const val GLASS_RIM_WIDTH_DP = 1.5f
@@ -90,6 +91,7 @@ fun Modifier.liquidGlassRimGlow(shape: Shape): Modifier {
             )
         // ponytail: a centered stroke clips half its width at the edge; the wide pass keeps the
         // halo readable. Switch to an inset path stroke if it ever looks heavy.
+        drawOutline(outline, color = Color.White.copy(alpha = GLASS_FILL_ALPHA))
         drawOutline(outline, brush = glowBrush, alpha = 0.85f, style = Stroke(GLASS_RIM_SOFT_WIDTH_DP.dp.toPx()))
         drawOutline(outline, brush = glowBrush, style = Stroke(GLASS_RIM_WIDTH_DP.dp.toPx()))
     }

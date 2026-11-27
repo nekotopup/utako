@@ -97,6 +97,7 @@ fun AccountMenu(onDismiss: () -> Unit) {
         onTokenLogin = { UiState.showTokenLogin = true },
         onSwitchChannel = { UiState.showSwitchChannel = true },
         showStatistics = false,
+        showIntegrations = false,
         onNavigateToIntegrations = {
             UiState.showIntegrationsSettings = true
             UiState.showSettings = false

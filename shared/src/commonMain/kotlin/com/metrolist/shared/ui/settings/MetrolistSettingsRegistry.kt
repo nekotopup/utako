@@ -230,6 +230,26 @@ fun rememberMetrolistSettingsRegistry(
         SettingsTone.BLUE,
     )
 
+    @Composable
+    fun navigationPage(id: SettingsPageId, title: String, icon: ImageVector, tone: SettingsTone) {
+        if (id in host.availablePages) {
+            builder.customPage(id, title, null, icon, tone)
+        }
+    }
+
+    navigationPage(
+        SettingsPageId.STATISTICS,
+        stringResource(Res.string.statistics),
+        MetrolistIcons.Filled.SsidChart,
+        SettingsTone.BLUE,
+    )
+    navigationPage(
+        SettingsPageId.INTEGRATIONS,
+        stringResource(Res.string.integrations),
+        MetrolistIcons.Outlined.Api,
+        SettingsTone.CYAN,
+    )
+
     builder.rootGroup(
         stringResource(Res.string.settings_interface),
         SettingsPageId.APPEARANCE,
@@ -247,6 +267,12 @@ fun rememberMetrolistSettingsRegistry(
             .filter {
                 it in host.availablePages
             }.toTypedArray(),
+    )
+    builder.rootGroup(
+        stringResource(Res.string.account),
+        *listOf(SettingsPageId.STATISTICS, SettingsPageId.INTEGRATIONS)
+            .filter { it in host.availablePages }
+            .toTypedArray(),
     )
     builder.rootGroup(
         stringResource(Res.string.settings_application_about),

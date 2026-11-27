@@ -836,7 +836,7 @@ fun MetrolistApp(
         val useNavigationRail = !navigationSuiteType.isNavigationBar
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
         val useFloatingNavBar =
-            Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
+            Settings.shared.floatingNavBar && !usesDirectionalNavigation &&
                 navigationSuiteType.isNavigationBar
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
@@ -1037,8 +1037,6 @@ fun MetrolistApp(
                                 } else {
                                     null
                                 },
-                            onNavigateToStatistics = { navigator.navigate(Screen.Statistics) },
-                            onNavigateToIntegrations = { navigator.navigate(Screen.Integrations) },
                             onNavigateToSettings = { navigator.navigate(Screen.Settings) },
                             onLogout = {
                                 coroutineScope.launch {
@@ -2237,6 +2235,7 @@ private fun AppTitleWithUpdateWarning(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = title,
+            color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.titleLargeEmphasized,
         )
         if (showWarning) {
@@ -2839,6 +2838,8 @@ fun getEntryProvider(
                     if (!navigator.state.topLevelRoute.isVisibleNavigationScreen()) navigator.navigate(target)
                 },
                 onNavigateToDownloads = { navigator.navigate(Screen.AutoPlaylist("downloaded")) },
+                onNavigateToStatistics = { navigator.navigate(Screen.Statistics) },
+                onNavigateToIntegrations = { navigator.navigate(Screen.Integrations) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
             )
         }

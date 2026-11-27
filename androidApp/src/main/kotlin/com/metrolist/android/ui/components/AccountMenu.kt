@@ -20,8 +20,8 @@ fun AccountMenu(
     onNavigateToTokenLogin: () -> Unit,
     onNavigateToSwitchChannel: () -> Unit,
     onNavigateToHistory: (() -> Unit)? = null,
-    onNavigateToStatistics: () -> Unit,
-    onNavigateToIntegrations: () -> Unit,
+    onNavigateToStatistics: (() -> Unit)? = null,
+    onNavigateToIntegrations: (() -> Unit)? = null,
     onNavigateToSettings: () -> Unit,
     onLogout: () -> Unit,
 ) {
@@ -48,7 +48,9 @@ fun AccountMenu(
         onSwitchChannel = onNavigateToSwitchChannel,
         onNavigateToHistory = onNavigateToHistory,
         onNavigateToStatistics = onNavigateToStatistics,
-        onNavigateToIntegrations = onNavigateToIntegrations,
+        onNavigateToIntegrations = onNavigateToIntegrations ?: {},
+        showStatistics = false,
+        showIntegrations = false,
         onNavigateToSettings = onNavigateToSettings,
         onLogout = { onSuccess ->
             logoutAfterClose = true

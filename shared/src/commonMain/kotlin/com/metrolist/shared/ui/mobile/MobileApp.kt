@@ -942,8 +942,8 @@ fun MobileApp(
                                                         complete()
                                                     }
                                                 },
-                                                showStatistics = true,
-                                                showIntegrations = true,
+                                                showStatistics = false,
+                                                showIntegrations = false,
                                             )
                                         }
                                     }

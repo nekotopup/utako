@@ -1467,7 +1467,7 @@ fun MetrolistApp(
                                         Spacer(Modifier.height(2.dp))
                                         Text(
                                             text = stringResource(Res.string.profile),
-                                            style = MaterialTheme.typography.labelSmall,
+                                            style = MaterialTheme.typography.labelLarge,
                                             fontWeight = FontWeight.Medium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,

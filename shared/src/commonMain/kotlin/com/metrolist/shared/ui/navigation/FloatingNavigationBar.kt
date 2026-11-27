@@ -212,7 +212,6 @@ private fun <T> FloatingNavigationItem(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(),
                 ).padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(imageVector = item.selectedIcon, contentDescription = null, tint = contentColor)

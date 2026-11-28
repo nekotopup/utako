@@ -975,20 +975,28 @@ private fun SettingsRootGroup(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             pages.chunked(2).forEach { rowPages ->
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    rowPages.forEach { (pageId, page) ->
-                        SettingsGridCard(
-                            page = page,
-                            customIcon = customPageIcons[pageId],
-                            onClick = { onPageSelected(pageId) },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        )
-                    }
-                    if (rowPages.size == 1) {
-                        Spacer(modifier = Modifier.weight(1f))
+                if (rowPages.size == 1) {
+                    // Odd trailing card spans both columns so the row never leaves an empty slot.
+                    val (pageId, page) = rowPages.first()
+                    SettingsGridCard(
+                        page = page,
+                        customIcon = customPageIcons[pageId],
+                        onClick = { onPageSelected(pageId) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        rowPages.forEach { (pageId, page) ->
+                            SettingsGridCard(
+                                page = page,
+                                customIcon = customPageIcons[pageId],
+                                onClick = { onPageSelected(pageId) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
                     }
                 }
             }

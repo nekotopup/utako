@@ -164,7 +164,7 @@ object HomeShelfBuilder {
                             items = uniqueQuickPicks,
                             style = HomeShelfStyle.SONG_GRID,
                             headerAction = HomeShelfHeaderAction.PLAY_ALL,
-                            rows = 4,
+                            rows = 2,
                             excludedItemIds = heardInShortsIds,
                         ),
                     )

@@ -1,6 +1,7 @@
 package com.metrolist.shared.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.LocalContentColor
@@ -18,6 +19,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.theme.glassBorderColor
+import com.metrolist.shared.ui.theme.glassSurfaceColor
+import com.metrolist.shared.ui.theme.liquidGlassActive
+import com.metrolist.shared.ui.theme.liquidGlassRimGlow
 
 internal class AccountMenuDismissal {
     var visible by mutableStateOf(true)

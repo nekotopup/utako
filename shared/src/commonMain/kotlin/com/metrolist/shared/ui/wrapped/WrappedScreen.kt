@@ -575,15 +575,6 @@ private fun WrappedReport(
         return
     }
     WrappedStatusBarAppearance(palette.background.luminance() > 0.5f)
-    val retiredMessage = stringResource(Res.string.wrapped_home_card_dismissed, range.start.year.toString())
-    LaunchedEffect(pager.settledPage) {
-        // Reaching the last chapter finishes Wrapped, so its Home card has done its job.
-        val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
-        if (pager.settledPage == chapters.lastIndex && wrappedHomeCardDue(today)) {
-            Settings.shared.wrappedCardDismissedYear = today.year
-            onHomeCardRetired(retiredMessage)
-        }
-    }
     var held by remember { mutableStateOf(false) }
     val scrolls = remember(chapters.size) { List(chapters.size) { ScrollState(0) } }
     val pageScroll = scrolls[pager.settledPage.coerceIn(0, chapters.lastIndex)]

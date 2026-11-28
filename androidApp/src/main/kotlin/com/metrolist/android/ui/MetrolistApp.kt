@@ -20,6 +20,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -65,6 +66,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ripple
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -124,6 +126,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -318,6 +321,7 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.DISMISSED_ANCHOR
 import com.metrolist.shared.ui.components.EXPANDED_ANCHOR
+import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.LocalDownloadedSongIds
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.components.PopupVisibility
@@ -1459,19 +1463,71 @@ fun MetrolistApp(
                                     floatingNavBarHeight = it
                                 },
                                 navbarTrailingItem = {
+                                    val profileLabel = stringResource(Res.string.profile)
+                                    val updatePending = stringResource(Res.string.update_pending)
+                                    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    var showAccountMenu by remember { mutableStateOf(false) }
                                     Column(
-                                        modifier = Modifier.padding(horizontal = 8.dp),
+                                        modifier =
+                                            Modifier
+                                                .height(48.dp)
+                                                .clip(CircleShape)
+                                                .navigationPopupSource()
+                                                .clickable(
+                                                    interactionSource = remember { MutableInteractionSource() },
+                                                    indication = ripple(),
+                                                ) { showAccountMenu = true }
+                                                .padding(horizontal = 16.dp)
+                                                .semantics {
+                                                    role = Role.Tab
+                                                    if (hasPendingUpdate) stateDescription = updatePending
+                                                }.focusOutline(CircleShape),
                                         horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.Center,
                                     ) {
-                                        appAccountButton(Modifier)
-                                        Spacer(Modifier.height(2.dp))
+                                        Icon(
+                                            imageVector = MetrolistIcons.Outlined.AccountCircle,
+                                            contentDescription = null,
+                                            tint = contentColor,
+                                            modifier = Modifier.size(24.dp),
+                                        )
                                         Text(
-                                            text = stringResource(Res.string.profile),
+                                            text = profileLabel,
+                                            color = contentColor,
                                             style = MaterialTheme.typography.labelLarge,
                                             fontWeight = FontWeight.Medium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                    if (showAccountMenu) {
+                                        AccountMenu(
+                                            onClose = { showAccountMenu = false },
+                                            onNavigateToLogin = { navigator.navigate(Screen.Login) },
+                                            onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
+                                            onNavigateToSwitchChannel = {
+                                                navigator.navigate(Screen.SwitchChannel)
+                                            },
+                                            onNavigateToHistory =
+                                                if (navigationState.topLevelRoute == Screen.Library) {
+                                                    { navigator.navigate(Screen.History) }
+                                                } else {
+                                                    null
+                                                },
+                                            onNavigateToSettings = { navigator.navigate(Screen.Settings) },
+                                            onLogout = {
+                                                coroutineScope.launch {
+                                                    authManager.clearAllCredentials()
+                                                    context.packageManager
+                                                        .getLaunchIntentForPackage(context.packageName)
+                                                        ?.apply {
+                                                            addFlags(
+                                                                Intent.FLAG_ACTIVITY_NEW_TASK or
+                                                                    Intent.FLAG_ACTIVITY_CLEAR_TASK,
+                                                            )
+                                                        }?.let(context::startActivitySafely)
+                                                }
+                                            },
                                         )
                                     }
                                 },

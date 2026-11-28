@@ -1476,10 +1476,10 @@ fun MetrolistApp(
                                                 .clickable(
                                                     interactionSource = remember { MutableInteractionSource() },
                                                     indication = ripple(),
+                                                    role = Role.Tab,
                                                 ) { showAccountMenu = true }
                                                 .padding(horizontal = 16.dp)
                                                 .semantics {
-                                                    role = Role.Tab
                                                     if (hasPendingUpdate) stateDescription = updatePending
                                                 }.focusOutline(CircleShape),
                                         horizontalAlignment = Alignment.CenterHorizontally,

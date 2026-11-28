@@ -1,3 +1,6 @@
+---v14.0.11
+# Navbar and settings redesign
+The settings home now uses a two-column card grid. The navbar tabs are reordered to Beranda, Cari, Pustaka, Profil with icons and labels always visible, and the profile tab matches the other tabs.
 ---v14.0.10
 # Navbar improvements
 The search button now sits inside the floating navbar pill, and the profile icon moved from the top-right corner into the navbar beside Koleksi.

@@ -1,0 +1,4 @@
+v14.0.11
+The settings home now uses a two-column card grid.
+Navbar tabs are reordered to Beranda, Cari, Pustaka, Profil with icons and labels always visible.
+The profile tab now matches the other navbar tabs.

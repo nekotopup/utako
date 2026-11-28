@@ -1486,7 +1486,7 @@ fun MetrolistApp(
                                         verticalArrangement = Arrangement.Center,
                                     ) {
                                         Icon(
-                                            imageVector = MetrolistIcons.Outlined.AccountCircle,
+                                            imageVector = MetrolistIcons.Outlined.Person,
                                             contentDescription = null,
                                             tint = contentColor,
                                             modifier = Modifier.size(24.dp),

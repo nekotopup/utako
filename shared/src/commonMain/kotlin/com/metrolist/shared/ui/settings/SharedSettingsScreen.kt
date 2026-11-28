@@ -19,6 +19,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -118,6 +120,10 @@ import com.metrolist.shared.ui.equalizer.MetroEqScreen
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
+import com.metrolist.shared.ui.theme.glassBorderColor
+import com.metrolist.shared.ui.theme.glassSurfaceColor
+import com.metrolist.shared.ui.theme.liquidGlassActive
+import com.metrolist.shared.ui.theme.liquidGlassRimGlow
 import com.metrolist.shared.ui.menu.trackPressPosition
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
@@ -963,14 +969,6 @@ private fun SettingsRootGroup(
     onPageSelected: (SettingsPageId) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = group.title,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.sp,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
-        )
         val pages = group.pages.mapNotNull { pageId -> registry[pageId]?.let { pageId to it } }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -978,7 +976,7 @@ private fun SettingsRootGroup(
         ) {
             pages.chunked(2).forEach { rowPages ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     rowPages.forEach { (pageId, page) ->
@@ -986,7 +984,7 @@ private fun SettingsRootGroup(
                             page = page,
                             customIcon = customPageIcons[pageId],
                             onClick = { onPageSelected(pageId) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
                         )
                     }
                     if (rowPages.size == 1) {
@@ -1007,16 +1005,19 @@ private fun SettingsGridCard(
 ) {
     val shape = RoundedCornerShape(18.dp)
     val interactionSource = remember { MutableInteractionSource() }
+    val glass = liquidGlassActive()
     val containerColor by animateColorAsState(
-        targetValue = MaterialTheme.colorScheme.surfaceContainer,
+        targetValue = if (glass) glassSurfaceColor() else MaterialTheme.colorScheme.surfaceContainer,
         label = "settingsGridCard",
     )
     val iconTint = MaterialTheme.colorScheme.primary
     Column(
         modifier =
             modifier
+                .liquidGlassRimGlow(shape)
                 .clip(shape)
                 .background(containerColor)
+                .then(if (glass) Modifier.border(1.dp, glassBorderColor(), shape) else Modifier)
                 .focusOutline(shape)
                 .clickable(
                     interactionSource = interactionSource,
